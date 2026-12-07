@@ -60,7 +60,7 @@ description: "Unda Media Server takes in live streams and delivers them to brows
 </div>
 <div class="m-onair-label">On air with Unda</div>
 <div class="m-quotes">
-<figure class="m-quote"><div class="m-quote-head"><img src="/customers/g-eye-tv.png" width="56" height="56" alt="G-Eye TV logo" loading="lazy"><span><b>G-Eye TV</b>Abidjan, Côte d’Ivoire</span></div><blockquote>“Unda feeds our satellite channel and our apps from the same place, so we manage everything in one dashboard.”</blockquote><figcaption>Godseye Quinoo, CEO</figcaption></figure>
+<figure class="m-quote"><div class="m-quote-head"><img src="/customers/g-eye-tv.png" width="56" height="56" alt="G-Eye TV logo" loading="lazy"><span><b>G-Eye TV</b>Ghana</span></div><blockquote>“Unda feeds our satellite channel and our apps from the same place, so we manage everything in one dashboard.”</blockquote><figcaption>GodsEye Quaicoo, CEO</figcaption></figure>
 <figure class="m-quote"><div class="m-quote-head"><img src="/customers/nasara-tv.png" width="56" height="56" alt="Nasara TV logo" loading="lazy"><span><b>Nasara TV</b>Tamale, Ghana</span></div><blockquote>“Unda sends our channel to Arabsat over SRT, and the dashboard shows us it’s going out.”</blockquote><figcaption>Ishmael, MCR Technician</figcaption></figure>
 <figure class="m-quote"><div class="m-quote-head"><img src="/customers/nnb-media.png" width="56" height="56" alt="NNB Media logo" loading="lazy"><span><b>NNB Media</b>Denver, Colorado, USA</span></div><blockquote>“NNB TV runs on Unda, on our own server, and it gives us everything we need to run the channel.”</blockquote><figcaption>HomeBoy, CEO</figcaption></figure>
 </div>
