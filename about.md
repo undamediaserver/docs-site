@@ -37,20 +37,46 @@ description: UndaMedia makes Unda Media Server, the live streaming and TV server
 </section>
 <section class="m-section">
 <div class="m-wrap">
-<div class="m-grid m-grid-3">
-<div class="m-prose">
-<h3>The name</h3>
-<p>Unda means “wave” in Latin, the waves that carry radio and television, and “to build” in Swahili. Unda Media Server is built to carry your channel.</p>
+<div class="m-head">
+<span class="m-kicker">Who we are</span>
+<h2>A company you can reach by name</h2>
+<p>Unda is made by LocalCode Technology in Ghana. Questions, quotes and problems on air go to a person, not a ticket queue.</p>
 </div>
-<div class="m-prose">
-<h3>The people</h3>
-<p>Richard Ephraim, System Engineer.</p>
-<p>WhatsApp or call <a href="https://wa.me/233551991180" rel="noopener">+233 55 199 1180</a>, or email <a href="mailto:support@undamedia.com">support@undamedia.com</a>.</p>
+<div class="m-about">
+<div class="m-company">
+<div class="m-company-head"><img src="/brand/undamedia-icon.svg" width="48" height="48" alt=""><div><h3>LocalCode Technology</h3><p>The company behind UndaMedia</p></div></div>
+<ul class="m-lines">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span><small>WhatsApp</small><a href="https://wa.me/233551991180" rel="noopener">+233 55 199 1180</a></span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span><small>Phone</small><a href="tel:+233551991180">+233 55 199 1180</a></span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span><small>Email</small><a href="mailto:support@undamedia.com">support@undamedia.com</a></span></li>
+</ul>
+<div class="m-actions"><a class="m-btn m-btn-primary" href="https://wa.me/233551991180" rel="noopener">Message on WhatsApp</a><a class="m-btn m-btn-ghost" href="mailto:support@undamedia.com">Send an email</a></div>
 </div>
-<div class="m-prose">
-<h3>The company</h3>
-<p>UndaMedia is a product of LocalCode Technology, based in Ghana.</p>
+<div class="m-side">
+<div class="m-person">
+<div class="m-person-head"><span class="m-avatar" aria-hidden="true">RE</span><div><h3>Richard Ephraim</h3><p>Customer Support</p></div></div>
+<p class="m-person-note">Reach him through the company's WhatsApp or email.</p>
 </div>
+<dl class="m-facts">
+<div><dt>Based in</dt><dd>Ghana</dd></div>
+<div><dt>Brand</dt><dd>UndaMedia</dd></div>
+<div><dt>Product</dt><dd>Unda Media Server</dd></div>
+<div><dt>Used by</dt><dd>TV channels, production companies and churches in Africa and the United States</dd></div>
+<div><dt>Email support</dt><dd>Monday to Friday, 9:00-19:00 GMT</dd></div>
+</dl>
+</div>
+</div>
+</div>
+</section>
+<section class="m-section m-tint">
+<div class="m-wrap">
+<div class="m-word">
+<div class="m-word-main"><span class="m-kicker">The name</span><p class="m-word-big" lang="la">Unda</p><p class="m-word-say">said <i>UN-dah</i></p></div>
+<ol class="m-senses">
+<li><span>Latin</span><b>wave</b><p>The waves that carry radio and television.</p></li>
+<li><span>Swahili</span><b>to build</b><p>Unda Media Server is built to carry your channel.</p></li>
+</ol>
+<svg class="m-word-wave" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 50 4, 100 4, 150 30 S 250 56, 300 30 S 400 4, 450 30 S 550 56, 600 30"/></svg>
 </div>
 </div>
 </section>

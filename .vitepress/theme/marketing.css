@@ -370,3 +370,46 @@ a.m-card:hover { border-color: var(--vp-c-brand-1); }
 .m-quote figcaption::before { content: "— "; }
 .m-quotes + .m-note-line { margin-top: 28px; }
 @media (max-width: 860px) { .m-quotes { grid-template-columns: minmax(0, 1fr); } }
+
+/* About: who we are (a person and the company), and the name as a dictionary entry. */
+.m-about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+.m-person, .m-company, .m-side .m-facts { display: flex; flex-direction: column; padding: 30px; border: 1px solid var(--m-line); border-radius: var(--m-radius); background: var(--vp-c-bg); }
+.m-company { box-shadow: var(--m-shadow); }
+.m-side { display: flex; flex-direction: column; gap: 20px; }
+.m-person-note { margin-top: 16px; font-size: 15px; color: var(--vp-c-text-2); }
+.m-person-head, .m-company-head { display: flex; align-items: center; gap: 18px; }
+.m-person-head h3, .m-company-head h3 { font-size: 22px; line-height: 1.25; }
+.m-person-head p, .m-company-head p { margin-top: 2px; font-size: 15px; color: var(--vp-c-text-2); }
+.m-avatar { flex: none; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; font-size: 24px; font-weight: 700; letter-spacing: 0.03em; color: #fff; background: linear-gradient(135deg, var(--vp-c-brand-2), var(--vp-c-brand-3)); }
+.m-company-head img { flex: none; width: 56px; height: 56px; border-radius: 14px; }
+.m-lines { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 16px; }
+.m-lines li { display: flex; align-items: center; gap: 14px; }
+.m-lines svg { flex: none; width: 20px; height: 20px; color: var(--vp-c-brand-1); }
+.m-lines span { display: flex; flex-direction: column; line-height: 1.35; }
+.m-lines small { font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--vp-c-text-3); }
+.m-lines a { font-size: 16px; font-weight: 600; }
+.m-page .m-lines a:hover { color: var(--vp-c-brand-1); }
+.m-company .m-actions { margin-top: auto; padding-top: 28px; }
+.m-side .m-facts { flex: 1; margin: 0; padding: 6px 30px; gap: 0; justify-content: center; }
+.m-facts div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--m-line); }
+.m-facts div:first-child { border-top: 0; }
+.m-facts dt { font-size: 14px; font-weight: 600; color: var(--vp-c-text-2); }
+.m-facts dd { margin: 0; font-size: 15.5px; }
+.m-word { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; padding: 48px 48px 64px; border: 1px solid var(--m-line); border-radius: var(--m-radius); background: var(--vp-c-bg); }
+.m-word-big { font-size: clamp(64px, 10vw, 112px); font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: var(--vp-c-brand-1); }
+.m-word-say { margin-top: 10px; font-size: 16px; color: var(--vp-c-text-2); }
+.m-word-say i { font-style: normal; font-weight: 600; letter-spacing: 0.04em; color: var(--vp-c-text-1); }
+.m-senses { list-style: none; counter-reset: sense; margin: 0; padding: 0; display: grid; gap: 26px; }
+.m-senses li { counter-increment: sense; position: relative; padding-left: 46px; }
+.m-senses li::before { content: counter(sense); position: absolute; left: 0; top: 2px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: 14px; font-weight: 700; color: var(--vp-c-brand-1); background: var(--vp-c-brand-soft); }
+.m-senses span { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--vp-c-text-3); }
+.m-senses b { display: block; margin-top: 2px; font-size: 24px; line-height: 1.25; font-style: italic; font-weight: 700; }
+.m-senses p { margin-top: 4px; font-size: 16px; color: var(--vp-c-text-2); }
+.m-word-wave { position: absolute; left: 0; right: 0; bottom: 14px; width: 100%; height: 40px; fill: none; stroke: var(--vp-c-brand-1); stroke-width: 2; opacity: 0.35; vector-effect: non-scaling-stroke; }
+@media (max-width: 860px) {
+  .m-about, .m-word { grid-template-columns: minmax(0, 1fr); }
+  .m-word { gap: 28px; padding: 32px 24px 56px; }
+  .m-person, .m-company { padding: 24px; }
+  .m-side .m-facts { padding: 4px 24px; }
+  .m-facts div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
