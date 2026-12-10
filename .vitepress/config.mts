@@ -28,6 +28,8 @@ const ORGANIZATION = {
   url: `${SITE}/`,
   logo: `${SITE}/favicon.svg`,
   email: "support@undamedia.com",
+  telephone: "+233551991180",
+  address: { "@type": "PostalAddress", addressCountry: "GH" },
   sameAs: ["https://www.youtube.com/@undamediaserver"],
 };
 

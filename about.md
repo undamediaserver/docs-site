@@ -37,14 +37,19 @@ description: UndaMedia makes Unda Media Server, the live streaming and TV server
 </section>
 <section class="m-section">
 <div class="m-wrap">
-<div class="m-grid m-grid-2">
+<div class="m-grid m-grid-3">
 <div class="m-prose">
 <h3>The name</h3>
 <p>Unda means “wave” in Latin, the waves that carry radio and television, and “to build” in Swahili. Unda Media Server is built to carry your channel.</p>
 </div>
 <div class="m-prose">
+<h3>The people</h3>
+<p>Richard Ephraim, System Engineer.</p>
+<p>WhatsApp or call <a href="https://wa.me/233551991180" rel="noopener">+233 55 199 1180</a>, or email <a href="mailto:support@undamedia.com">support@undamedia.com</a>.</p>
+</div>
+<div class="m-prose">
 <h3>The company</h3>
-<p>UndaMedia is a product of LocalCode Technology.</p>
+<p>UndaMedia is a product of LocalCode Technology, based in Ghana.</p>
 </div>
 </div>
 </div>
