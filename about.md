@@ -40,7 +40,7 @@ description: UndaMedia makes Unda Media Server, the live streaming and TV server
 <div class="m-head">
 <span class="m-kicker">Who we are</span>
 <h2>Built and supported by one team</h2>
-<p>LocalCode Technology develops Unda Media Server and supports it directly. Sales enquiries, technical questions and on-air incidents go straight to our own team, by WhatsApp, phone or email.</p>
+<p>We develop Unda Media Server and support it ourselves. Sales enquiries, technical questions and on-air incidents go straight to our own team, by WhatsApp, phone or email.</p>
 </div>
 <div class="m-about">
 <div class="m-company">
