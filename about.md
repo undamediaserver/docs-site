@@ -39,8 +39,8 @@ description: UndaMedia makes Unda Media Server, the live streaming and TV server
 <div class="m-wrap">
 <div class="m-head">
 <span class="m-kicker">Who we are</span>
-<h2>A company you can reach by name</h2>
-<p>Unda is made by LocalCode Technology in Ghana. Questions, quotes and problems on air go to a person, not a ticket queue.</p>
+<h2>Built and supported by one team</h2>
+<p>LocalCode Technology develops Unda Media Server and supports it directly. Sales enquiries, technical questions and on-air incidents go straight to our own team, by WhatsApp, phone or email.</p>
 </div>
 <div class="m-about">
 <div class="m-company">
