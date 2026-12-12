@@ -5,9 +5,9 @@ description: "Ce qui a été mesuré sur Unda Media Server : des fonctionnement
 
 # Résultats des tests
 
-Ce qui a été mesuré, comment, et le résultat. Les chiffres viennent d'essais enregistrés. Sauf mention contraire sur une ligne, la mesure a été faite sur une machine de développement à 10 cœurs, sur sa propre boucle réseau locale : cela montre ce que peut faire le logiciel serveur, pas ce que fera un réseau ou un serveur donné. Le matériel et les lecteurs testés sont listés dans [Ce qui fonctionne avec Unda](/fr/guide/compatibility).
+Ce qui a été mesuré, comment, et le résultat. Les chiffres viennent d'essais enregistrés. Sauf mention contraire sur une ligne, la mesure a été faite sur un ordinateur Apple M5 à 10 cœurs, le trafic passant par le réseau interne de l’ordinateur : cela montre ce que peut faire le logiciel serveur, pas ce que fera un réseau ou un serveur donné. Le matériel et les lecteurs testés sont listés dans [Ce qui fonctionne avec Unda](/fr/guide/compatibility).
 
-*Dernière mise à jour : 23 novembre 2026.*
+*Dernière mise à jour : 12 décembre 2026.*
 
 ## Longues durées {#long-runs}
 
@@ -15,7 +15,7 @@ Ce qui a été mesuré, comment, et le résultat. Les chiffres viennent d'essais
 |---|---|
 | 72 heures sur le serveur de production d'un client, du 5 au 8 novembre 2026 (48 cœurs, une carte graphique NVIDIA RTX A5000, Ubuntu 24.04, Unda v0.1.49) : 35 flux en direct, dont des chaînes 24h/24, du débit adaptatif sur la carte graphique, des chaînes récupérées et une sortie TV ; 1 à 7 spectateurs, environ 6 Mb/s en sortie | Aucun redémarrage. Mémoire : 1 355 Mo après les 8 premières heures et 1 482 Mo à la 72e heure (+9,4 % ; l'objectif est moins de 10 %). Deux relevés de ce que garde le serveur, pris à 44 heures d'intervalle ensuite : 653 Mo, puis 667 Mo |
 | 24 heures sur un serveur de production : 3 flux en direct, 3 spectateurs, environ 8,3 Mb/s en sortie | Aucun redémarrage, 0 image perdue, mémoire stable (146 Mo à la 8e heure, 147 Mo à la 24e), mémoire rendue quand un flux s'arrêtait |
-| Entrée UDP à 20 Mb/s pendant 26 minutes (3,9 Go) | 0 paquet perdu |
+| Entrée UDP à 20 Mb/s pendant 1 heure (9 Go, 47 millions de paquets) | 0 paquet perdu, aucun en double ou abîmé, aucun jeté par le serveur ou le système |
 | Un bouquet de 12 chaînes (12 × 720p) reçu à 60 Mb/s pendant 10 minutes | 0 paquet perdu, 0 erreur de continuité, 0 paquet abandonné par le système d'exploitation ; 6 % d'un cœur de processeur pour lister les chaînes, 13 % avec les 12 publiées |
 
 ## Capacité {#capacity}

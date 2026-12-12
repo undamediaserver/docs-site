@@ -7,12 +7,13 @@ description: "What has been measured on Unda Media Server: 24-hour runs, viewer 
 
 What has been measured, how, and the result. The figures come from recorded
 runs. Where a line doesn't say otherwise, it was measured on a 10-core
-development machine over its own network loopback, which shows what the
-server software can do, not what a given network or server will. The
+Apple M5 computer, with the traffic going over the computer's own internal
+network: this shows what the server software can do, not what a given
+network or server will. The
 equipment and players that have been tested are listed in
 [What works with Unda](/guide/compatibility).
 
-*Last updated 23 November 2026.*
+*Last updated 12 December 2026.*
 
 ## Long runs
 
@@ -20,7 +21,7 @@ equipment and players that have been tested are listed in
 |---|---|
 | 72 hours on a customer's production server, 5 to 8 November 2026 (48 cores, an NVIDIA RTX A5000 graphics card, Ubuntu 24.04, Unda v0.1.49): 35 live streams, among them 24/7 channels, adaptive bitrate on the graphics card, pulled channels and a TV output; 1 to 7 viewers, about 6 Mb/s out | No restart. Memory 1,355 MB after the first 8 hours and 1,482 MB at hour 72 (+9.4 %; the target is under 10 %). Two snapshots of what the server holds, taken 44 hours apart afterwards: 653 MB, then 667 MB |
 | 24 hours on a production server: 3 live streams, 3 viewers, about 8.3 Mb/s out | No restart, 0 dropped frames, memory flat (146 MB at hour 8, 147 MB at hour 24), memory handed back when a stream stopped |
-| UDP input at 20 Mb/s for 26 minutes (3.9 GB) | 0 packets lost |
+| UDP input at 20 Mb/s for 1 hour (9 GB, 47 million packets) | 0 packets lost, none repeated or damaged, none dropped by the server or the operating system |
 | A 12-channel bundle (12 × 720p) received at 60 Mb/s for 10 minutes | 0 packets lost, 0 continuity errors, 0 dropped by the operating system; 6 % of one CPU core listing the channels, 13 % with all 12 published |
 
 ## Capacity
