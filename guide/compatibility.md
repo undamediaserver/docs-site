@@ -27,10 +27,10 @@ Unda runs on Linux, on Intel/AMD (x86-64) or ARM (arm64) processors.
 
 | System | Status |
 |---|---|
-| Ubuntu 24.04 | Tested: the one-line installer, on production servers |
+| Ubuntu 24.04 and 26.04 | Tested: the one-line installer, on production servers; on 26.04 also with `--docker` and under WSL on Windows |
 | Debian 13 | Tested: the one-line installer with Let's Encrypt and Debian's own FFmpeg 7.1, adaptive bitrate, TV outputs, 24/7 channels and a reboot |
 | AlmaLinux 10 | Tested: the one-line installer with SELinux on, FFmpeg 7.1 from RPM Fusion, adaptive bitrate, TV outputs, 24/7 channels and a reboot. Two steps of your own first: [firewall and FFmpeg](/guide/install#1-install) |
-| Ubuntu 22.04 and 26.04, Debian 12 | Should work: the same installer; the FFmpeg of Ubuntu 22.04 (4.4) and 26.04 (8.0) is tested with Unda |
+| Ubuntu 22.04, Debian 12 | Should work: the same installer; the FFmpeg of Ubuntu 22.04 (4.4) is tested with Unda |
 | Rocky Linux and Red Hat Enterprise Linux 9 and 10, AlmaLinux 9 | Should work: the same steps as AlmaLinux 10 |
 | Alpine Linux 3.24 | Tested with Docker (Alpine has no systemd for the service install): Docker from Alpine's packages, then the installer with `--docker`; Let's Encrypt, adaptive bitrate, TV outputs, a 24/7 channel and a reboot. [The steps](/guide/install#1-install) |
 | Other Linux (Fedora, openSUSE…) | Should work with the Docker image |
