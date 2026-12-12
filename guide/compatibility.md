@@ -136,13 +136,13 @@ ffmpeg -rtsp_transport tcp -i "rtsp://user:pass@192.168.1.64/stream1" \
 
 | Destination | How | Status |
 |---|---|---|
-| Web browsers (the built-in player, your website) | HLS | Tested in Chrome; Safari and Firefox play the same HLS |
+| Web browsers (the built-in player, your website) | HLS | Tested in Chrome and in Safari on a Mac (the watch page, and the HLS address played by Safari itself); Firefox plays the same HLS |
 | Web browsers, low latency (the watch page's Low latency switch, or a WHEP player) | WebRTC (WHEP) | Tested in Chrome; Safari and Firefox support the same standard |
 | Phones, tablets and smart TVs | HLS | Should work (the same HLS) |
 | IPTV set-top boxes, IPTV apps and panels | MPEG-TS over HTTP (`/ts/<name>.ts`) or HLS | Should work: the link is tested with FFmpeg as the player |
 | VLC | RTMP, SRT, HLS | Tested |
 | OBS as a receiver | SRT (Media Source) | Tested |
-| vMix as a receiver | UDP | In use by a customer |
+| vMix as a receiver | RTMP, SRT, UDP | Tested (RTMP and SRT pulled from the addresses on the stream's Output tab); UDP in use by a customer |
 | PikoTV transcoder (a TV station's receiver) | SRT, Unda calling: an SD TV output (720×576 H.264, AAC, 1.5 Mb/s constant bitrate) | In use by a TV station |
 | YouTube, Facebook | RTMP, RTMPS | Tested in production |
 | Twitch and other RTMP platforms | RTMP | Should work |

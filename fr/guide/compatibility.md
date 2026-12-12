@@ -110,13 +110,13 @@ ffmpeg -rtsp_transport tcp -i "rtsp://user:pass@192.168.1.64/stream1" \
 
 | Destination | Comment | État |
 |---|---|---|
-| Navigateurs web (le lecteur intégré, votre site) | HLS | Testé dans Chrome ; Safari et Firefox lisent le même HLS |
+| Navigateurs web (le lecteur intégré, votre site) | HLS | Testé dans Chrome et dans Safari sur Mac (la page de lecture, et l’adresse HLS lue par Safari lui-même) ; Firefox lit le même HLS |
 | Navigateurs web, faible délai (l'interrupteur Low latency de la page de lecture, ou un lecteur WHEP) | WebRTC (WHEP) | Testé dans Chrome ; Safari et Firefox prennent en charge le même standard |
 | Téléphones, tablettes et télévisions connectées | HLS | Devrait fonctionner (le même HLS) |
 | Décodeurs IPTV, applications et panneaux IPTV | MPEG-TS en HTTP (`/ts/<nom>.ts`) ou HLS | Devrait fonctionner : le lien est testé avec FFmpeg comme lecteur |
 | VLC | RTMP, SRT, HLS | Testé |
 | OBS comme récepteur | SRT (Source média) | Testé |
-| vMix comme récepteur | UDP | Utilisé par un client |
+| vMix comme récepteur | RTMP, SRT, UDP | Testé (RTMP et SRT, avec les adresses de l’onglet Output du flux) ; UDP utilisé par un client |
 | Transcodeur PikoTV (le récepteur d'une chaîne de télévision) | SRT, Unda appelant : une sortie TV SD (720×576 H.264, AAC, 1,5 Mb/s à débit constant) | Utilisé par une chaîne de télévision |
 | YouTube, Facebook | RTMP, RTMPS | Testé en production |
 | Twitch et d'autres plateformes RTMP | RTMP | Devrait fonctionner |
