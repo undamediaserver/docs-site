@@ -145,6 +145,7 @@ ffmpeg -rtsp_transport tcp -i "rtsp://user:pass@192.168.1.64/stream1" \
 | vMix as a receiver | RTMP, SRT, UDP | Tested (RTMP and SRT pulled from the addresses on the stream's Output tab); UDP in use by a customer |
 | PikoTV transcoder (a TV station's receiver) | SRT, Unda calling: an SD TV output (720×576 H.264, AAC, 1.5 Mb/s constant bitrate) | In use by a TV station |
 | A satellite teleport's hardware encoder (uplink to AMOS 17) | SRT, Unda calling: an SD TV output (H.264, 1 Mb/s constant bitrate) to the teleport's main and backup receivers | In use by a TV station |
+| A satellite teleport (uplink to Turksat 4A, 42.0°E) | SRT, Unda calling: an HD TV output (H.264, 2 Mb/s constant bitrate) | In use by a TV station |
 | YouTube, Facebook | RTMP, RTMPS | Tested in production |
 | Twitch and other RTMP platforms | RTMP | Should work |
 | DASH players | MPEG-DASH, one quality or the adaptive-bitrate ladder | Tested with dash.js and Shaka Player in Chrome, and VLC |
