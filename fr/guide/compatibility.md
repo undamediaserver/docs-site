@@ -36,7 +36,7 @@ Unda tourne sous Linux, sur des processeurs Intel/AMD (x86-64) ou ARM (arm64).
 | Source | Se connecte avec | État |
 |---|---|---|
 | OBS Studio | RTMP, SRT | Testé (OBS 32) |
-| OBS Studio 30 et plus récent | WebRTC (WHIP) | Devrait fonctionner : le même standard que le client ffmpeg testé |
+| OBS Studio 30 et plus récent | WebRTC (WHIP) | Testé |
 | ffmpeg | RTMP, SRT, UDP, RTP, RIST, WebRTC (WHIP) | Testé |
 | VLC | RIST | Testé |
 | vMix | RTMP, SRT | Devrait fonctionner |
