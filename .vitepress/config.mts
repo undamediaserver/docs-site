@@ -280,7 +280,7 @@ const frTheme = {
   },
   footer: {
     message:
-      '<a href="/fr/media-server">Serveur média</a> · <a href="/fr/features/">Fonctionnalités</a> · <a href="/fr/solutions/">Solutions</a> · <a href="/fr/packages">Offres</a> · <a href="/fr/guide/install">Installer</a> · <a href="/fr/guide/introduction">Documentation</a> · <a href="/fr/blog/">Blog</a> · <a href="/fr/about">À propos</a> · <a href="/fr/brand">Marque</a> · <a href="/fr/contact">Contact</a> · <a href="/security">Sécurité</a> · <a href="/privacy">Confidentialité</a> · <a href="/disclaimer">Avertissement</a> (en anglais) · <a href="mailto:support@undamedia.com">support@undamedia.com</a>',
+      '<a href="/fr/media-server">Serveur média</a> · <a href="/fr/features/">Fonctionnalités</a> · <a href="/fr/solutions/">Solutions</a> · <a href="/fr/packages">Offres</a> · <a href="/fr/guide/install">Installer</a> · <a href="/fr/guide/introduction">Documentation</a> · <a href="/fr/blog/">Blog</a> · <a href="/fr/about">À propos</a> · <a href="/fr/brand">Marque</a> · <a href="/fr/contact">Contact</a> · <a href="/security">Sécurité</a> · <a href="/privacy">Confidentialité</a> · <a href="/disclaimer">Avertissement</a> · <a href="/refunds">Remboursements</a> (en anglais) · <a href="mailto:support@undamedia.com">support@undamedia.com</a>',
     copyright: "Unda Media Server est un logiciel propriétaire. © 2026 LocalCode Technology. Tous droits réservés.",
   },
   outline: { level: [2, 3], label: "Sur cette page" },
@@ -486,7 +486,7 @@ export default defineConfig({
     // Shown on pages without a sidebar (the site's own pages, not the guides).
     footer: {
       message:
-        '<a href="/media-server">Media Server</a> · <a href="/features/">Features</a> · <a href="/solutions/">Solutions</a> · <a href="/packages">Packages</a> · <a href="/guide/introduction">Docs</a> · <a href="/blog/">Blog</a> · <a href="/about">About</a> · <a href="/brand">Brand</a> · <a href="/contact">Contact</a> · <a href="/security">Security</a> · <a href="/privacy">Privacy</a> · <a href="/disclaimer">Disclaimer</a> · <a href="mailto:support@undamedia.com">support@undamedia.com</a>',
+        '<a href="/media-server">Media Server</a> · <a href="/features/">Features</a> · <a href="/solutions/">Solutions</a> · <a href="/packages">Packages</a> · <a href="/guide/introduction">Docs</a> · <a href="/blog/">Blog</a> · <a href="/about">About</a> · <a href="/brand">Brand</a> · <a href="/contact">Contact</a> · <a href="/security">Security</a> · <a href="/privacy">Privacy</a> · <a href="/disclaimer">Disclaimer</a> · <a href="/refunds">Refunds</a> · <a href="mailto:support@undamedia.com">support@undamedia.com</a>',
       copyright: "Unda Media Server is proprietary software. © 2026 LocalCode Technology. All rights reserved.",
     },
   },

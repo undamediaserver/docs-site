@@ -11,9 +11,10 @@ description: "Unda Media Server diffuse vos directs sur tous les écrans depuis 
 <h1>Un serveur de direct et de télévision que vous faites tourner</h1>
 <p class="m-lead">Recevez les flux d'OBS, de caméras et d'encodeurs broadcast, et diffusez-les vers les navigateurs, les téléphones, les télévisions connectées, YouTube, Facebook et le matériel TV. Enregistrement, qualité adaptative et chaînes 24h/24 sont inclus. Il fonctionne sur un serveur Linux, un PC Windows 11 ou dans Docker.</p>
 <div class="m-actions">
-<a class="m-btn m-btn-primary" href="/fr/contact">Parlons-en</a>
-<a class="m-btn m-btn-ghost" href="/fr/media-server">Ce qu'il sait faire</a>
+<a class="m-btn m-btn-primary" href="/fr/guide/install">Essai gratuit de 30 jours</a>
+<a class="m-btn m-btn-ghost" href="/fr/contact">Parlons-en</a>
 </div>
+<p class="m-note-line">Tous les outils activés, avec 2 flux en direct et 2 membres d'équipe. Sans carte et sans compte chez nous : installez-le et diffusez. Vos réglages restent quand vous achetez une licence.</p>
 </div>
 <div>
 <a class="m-shot" href="/fr/guide/dashboard" aria-label="Visiter le tableau de bord"><img src="/screens/overview.webp" width="1280" height="800" alt="Le tableau de bord d'Unda : directs, spectateurs, bande passante et ce qui demande votre attention"></a>
@@ -125,7 +126,7 @@ description: "Unda Media Server diffuse vos directs sur tous les écrans depuis 
 <p>Combien de flux, combien de spectateurs, où se trouve votre serveur : nous vous proposons une offre et un prix, ou une démonstration.</p>
 <div class="m-actions">
 <a class="m-btn m-btn-primary" href="/fr/contact">Nous contacter</a>
-<a class="m-btn m-btn-ghost" href="/fr/guide/install">Installer Unda</a>
+<a class="m-btn m-btn-ghost" href="/fr/guide/install">Essai gratuit de 30 jours</a>
 </div>
 </div>
 </div>

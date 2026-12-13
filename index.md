@@ -11,9 +11,10 @@ description: "Unda Media Server takes in live streams and delivers them to brows
 <h1>A live streaming and TV server you run yourself</h1>
 <p class="m-lead">Take in streams from OBS, cameras and broadcast encoders, and deliver them to browsers, phones, smart TVs, YouTube, Facebook and TV equipment. Recording, adaptive quality and 24/7 channels are built in. It runs on a Linux server, a Windows 11 PC or in Docker.</p>
 <div class="m-actions">
-<a class="m-btn m-btn-primary" href="/contact">Talk to us</a>
-<a class="m-btn m-btn-ghost" href="/media-server">See what it does</a>
+<a class="m-btn m-btn-primary" href="/guide/install">Try it free for 30 days</a>
+<a class="m-btn m-btn-ghost" href="/contact">Talk to us</a>
 </div>
+<p class="m-note-line">Every tool switched on, with 2 live streams and 2 team members. No card and no account with us: install it and stream. Your settings stay when you buy a licence.</p>
 </div>
 <div>
 <a class="m-shot" href="/guide/dashboard" aria-label="Take a tour of the dashboard"><img src="/screens/overview.webp" width="1280" height="800" alt="The Unda dashboard: live streams, viewers, bandwidth and what needs attention"></a>
@@ -130,7 +131,7 @@ description: "Unda Media Server takes in live streams and delivers them to brows
 <p>How many streams, how many viewers, where your server is: we'll suggest a package and a price, or set up a demo for you.</p>
 <div class="m-actions">
 <a class="m-btn m-btn-primary" href="/contact">Contact us</a>
-<a class="m-btn m-btn-ghost" href="/guide/introduction">Read the docs</a>
+<a class="m-btn m-btn-ghost" href="/guide/install">Try it free for 30 days</a>
 </div>
 </div>
 </div>
