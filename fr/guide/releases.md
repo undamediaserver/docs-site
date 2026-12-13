@@ -23,7 +23,9 @@ Unda en est à la version 0.x. Il passera en 1.0 quand ces trois conditions sero
 2. Unda a tourné 30 jours en production chez un client sans défaut critique.
 3. Ensuite, deux semaines de corrections seulement : aucune nouvelle fonctionnalité.
 
-Nous prévoyons la 1.0 en décembre 2026. Les fonctionnalités ajoutées d'ici là sortent d'abord dans des versions 0.x.
+Un défaut critique est un défaut causé par Unda lui-même : une chaîne hors antenne, une image ou un son cassés à l'antenne, des données d'un client perdues, ou une faille de sécurité. Un défaut dû à la configuration ou au réseau du client ne compte pas. Les défauts moins graves sont corrigés dans des versions correctives et ne remettent pas les 30 jours à zéro.
+
+Nous prévoyons la 1.0 début 2027. Les fonctionnalités ajoutées d'ici là sortent d'abord dans des versions 0.x.
 
 ## Quelles versions reçoivent des corrections {#which-versions-get-fixes}
 

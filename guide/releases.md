@@ -29,7 +29,12 @@ Unda is at version 0.x. It becomes 1.0 when all three of these are true:
    fault.
 3. After that, two weeks of fixes only: no new features.
 
-We expect 1.0 in December 2026. Features added in the meantime ship in 0.x
+A critical fault is one Unda itself causes: a channel off air, a broken
+picture or sound on air, a customer's data lost, or a security hole. A fault
+caused by a customer's own setup or network doesn't count. Smaller bugs are
+fixed in patch releases and don't restart the 30 days.
+
+We expect 1.0 in early 2027. Features added in the meantime ship in 0.x
 releases first.
 
 ## Which versions get fixes
