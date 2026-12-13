@@ -85,8 +85,8 @@ first.
 
 ## What Unda does about it
 
-Unda already shows the latency each SRT link agreed with its receiver. From the
-next release it also:
+Unda already shows the latency each SRT link agreed with its receiver. From
+version 0.1.51, the next release, it also:
 
 - marks a latency of 30 seconds or more as **Latency far too long**, and says
   it stops the link every 71 minutes;

@@ -92,7 +92,7 @@ d'abord l'horloge.
 ## Ce que fait Unda
 
 Unda affiche déjà la latence que chaque liaison SRT a négociée avec son
-récepteur. À partir de la prochaine version, il :
+récepteur. À partir de la version 0.1.51, la prochaine, il :
 
 - signale une latence de 30 secondes ou plus par l'avertissement **Latency far too
   long**, en précisant qu'elle arrête la liaison toutes les 71 minutes ;
