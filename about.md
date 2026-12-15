@@ -29,7 +29,7 @@ description: UndaMedia makes Unda Media Server, the live streaming and TV server
 <h2>What we promise</h2>
 </div>
 <div class="m-grid m-grid-3">
-<div class="m-card"><h3>Your data stays with you</h3><p>Unda runs where you choose. Your streams, viewers and recordings never pass through us, and there is no hidden way in: we can sign in only when your owner gives us support access, for as long as they choose.</p></div>
+<div class="m-card"><h3>Your data stays with you</h3><p>Unda runs where you choose. Your streams, viewers and recordings never pass through us, and there is no hidden way in: we can sign in only when your owner gives us support access, for a time they choose (14 days at most).</p></div>
 <div class="m-card"><h3>Clear about what's tested</h3><p>Our documentation lists what we have tested, equipment by equipment, and our <a href="/guide/test-results">test results</a> give the figures.</p></div>
 <div class="m-card"><h3>Keeps running</h3><p>A slow viewer or a failing destination never affects the rest. Backups are taken before every upgrade, and a licence never stops a stream that is already live.</p></div>
 </div>

@@ -50,7 +50,7 @@ description: Comment nous signaler un problème de sécurité dans Unda Media Se
 <div class="m-wrap m-prose m-legal">
 <h2>Vos données restent sur votre serveur</h2>
 <p>Vos flux, vos enregistrements, vos spectateurs et vos comptes restent sur votre serveur et ne passent jamais par nous. La licence est un fichier signé, vérifié sur place, sans appel d'activation. Deux fois par jour, le serveur demande à notre site de téléchargement s'il existe une version plus récente (vous pouvez le désactiver), et il n'affiche qu'une version que nous avons signée.</p>
-<p>Nous ne pouvons nous connecter à votre serveur que lorsque son propriétaire nous donne un accès d'assistance, pour la durée qu'il choisit, et tout ce que nous y faisons figure dans votre journal d'audit. Voir la <a href="/fr/privacy">politique de confidentialité</a> pour les détails.</p>
+<p>Nous ne pouvons nous connecter à votre serveur que lorsque son propriétaire nous donne un accès d'assistance, pour la durée qu'il choisit (14 jours au maximum), et tout ce que nous y faisons figure dans votre journal d'audit. Voir la <a href="/fr/privacy">politique de confidentialité</a> pour les détails.</p>
 </div>
 </section>
 </div>

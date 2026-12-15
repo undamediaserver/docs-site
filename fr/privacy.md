@@ -13,9 +13,9 @@ description: Ce qu'UndaMedia recueille sur ce site et par Unda Media Server, ce 
 </section>
 <section class="m-section">
 <div class="m-wrap m-prose m-legal">
-<p class="m-legal-date">Mis à jour le 24 novembre 2026. Cette page traduit la <a href="/privacy" data-lang="en">version anglaise</a>, qui fait foi en cas de différence.</p>
+<p class="m-legal-date">Mis à jour le 15 décembre 2026. Cette page traduit la <a href="/privacy" data-lang="en">version anglaise</a>, qui fait foi en cas de différence.</p>
 <h2>Qui nous sommes</h2>
-<p>UndaMedia fabrique Unda Media Server. UndaMedia est un produit de LocalCode Technology. Dans cette politique, « nous » désigne UndaMedia. Pour toute question sur vos informations, écrivez à <a href="mailto:support@undamedia.com">support@undamedia.com</a>.</p>
+<p>UndaMedia fabrique Unda Media Server. UndaMedia est un produit de LocalCode Technology, installée au Ghana. Dans cette politique, « nous » désigne UndaMedia. La loi ghanéenne de 2012 sur la protection des données (Data Protection Act, Act 843) s'applique aux informations que nous recueillons, et la loi de votre propre pays peut vous donner d'autres droits. Pour toute question sur vos informations, écrivez à <a href="mailto:support@undamedia.com">support@undamedia.com</a>.</p>
 <h2>Ce site</h2>
 <h3>Le formulaire de contact</h3>
 <p>Quand vous envoyez le formulaire, nous recevons votre nom, votre adresse e-mail, votre organisation (si vous l'indiquez), le sujet choisi et votre message. Nous les utilisons seulement pour vous répondre et, si vous devenez client, pour garder une trace de ce dont nous avons parlé. Nous ne vous ajoutons à aucune liste de diffusion, et nous ne vous enverrons pas de prospection commerciale sauf si vous la demandez.</p>
@@ -40,7 +40,7 @@ description: Ce qu'UndaMedia recueille sur ce site et par Unda Media Server, ce 
 </ul>
 <p>La licence est un fichier signé, vérifié sur votre serveur. Il n'y a ni appel d'activation ni compte rendu d'utilisation vers nous.</p>
 <h3>L'accès d'assistance</h3>
-<p>Nous ne pouvons nous connecter à votre serveur que lorsque son propriétaire nous donne un accès d'assistance, sous Server → License dans le tableau de bord. Cet accès se termine de lui-même à l'heure choisie par le propriétaire, ou plus tôt s'il le retire, et tout ce que nous faisons figure dans votre journal d'audit. Nous n'utilisons ce que nous voyons que pour aider à résoudre le problème pour lequel vous nous avez sollicités.</p>
+<p>Nous ne pouvons nous connecter à votre serveur que lorsque son propriétaire nous donne un accès d'assistance, sous Server → License dans le tableau de bord. Cet accès se termine de lui-même à l'heure choisie par le propriétaire (14 jours au maximum), ou plus tôt s'il le retire, et tout ce que nous faisons figure dans votre journal d'audit. Nous n'utilisons ce que nous voyons que pour aider à résoudre le problème pour lequel vous nous avez sollicités.</p>
 <h3>L'hébergement géré</h3>
 <p>Si nous faisons tourner le serveur pour vous, vos données sont sur un serveur que nous gérons en votre nom. Nous n'y accédons que pour le faire tourner, l'entretenir et l'assister, et les détails figurent dans notre contrat avec vous.</p>
 <h2>Avec qui nous partageons les informations</h2>
@@ -49,7 +49,7 @@ description: Ce qu'UndaMedia recueille sur ce site et par Unda Media Server, ce 
 <h2>Combien de temps nous les gardons</h2>
 <p>Nous gardons les messages aussi longtemps que nécessaire pour vous répondre et, pour les clients, dans le cadre de nos documents commerciaux. Vous pouvez nous demander de supprimer vos messages à tout moment, sauf si la loi nous oblige à les garder.</p>
 <h2>Vos choix</h2>
-<p>Vous pouvez nous demander quelles informations nous détenons sur vous, nous demander de les corriger, ou nous demander de les supprimer. Écrivez à <a href="mailto:support@undamedia.com">support@undamedia.com</a> et nous répondrons dans les 30 jours. Vous pouvez aussi adresser une réclamation à l'autorité de protection des données de votre pays.</p>
+<p>Vous pouvez nous demander quelles informations nous détenons sur vous, nous demander de les corriger, ou nous demander de les supprimer. Écrivez à <a href="mailto:support@undamedia.com">support@undamedia.com</a> et nous répondrons dans les 30 jours. Vous pouvez aussi adresser une réclamation à la Commission de protection des données du Ghana (Data Protection Commission), ou à l'autorité de protection des données de votre propre pays.</p>
 <h2>Modifications</h2>
 <p>Si nous modifions cette politique, nous la mettrons à jour ici et changerons la date en haut de la page.</p>
 </div>

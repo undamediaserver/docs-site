@@ -13,9 +13,9 @@ description: What UndaMedia collects on this website and through Unda Media Serv
 </section>
 <section class="m-section">
 <div class="m-wrap m-prose m-legal">
-<p class="m-legal-date">Last updated 24 November 2026</p>
+<p class="m-legal-date">Last updated 15 December 2026</p>
 <h2>Who we are</h2>
-<p>UndaMedia makes Unda Media Server. UndaMedia is a product of LocalCode Technology. In this policy "we" and "us" mean UndaMedia. For anything about your information, email <a href="mailto:support@undamedia.com">support@undamedia.com</a>.</p>
+<p>UndaMedia makes Unda Media Server. UndaMedia is a product of LocalCode Technology, based in Ghana. In this policy "we" and "us" mean UndaMedia. Ghana's Data Protection Act, 2012 (Act 843) applies to the information we collect, and the law of your own country may give you further rights. For anything about your information, email <a href="mailto:support@undamedia.com">support@undamedia.com</a>.</p>
 <h2>This website</h2>
 <h3>The contact form</h3>
 <p>When you send the form we receive your name, email address, organisation (if you give one), the topic you chose and your message. We use them only to answer you and, if you become a customer, to keep a record of what we discussed. We don't add you to a mailing list, and we won't send you marketing unless you ask for it.</p>
@@ -40,7 +40,7 @@ description: What UndaMedia collects on this website and through Unda Media Serv
 </ul>
 <p>The licence is a signed file checked on your server. There is no activation call and no usage reporting to us.</p>
 <h3>Support access</h3>
-<p>We can sign in to your server only when its owner gives us support access under Server → License in the dashboard. That access ends by itself at the time the owner chose, or sooner if they remove it, and everything we do is in your audit log. We use what we see only to help with the problem you asked about.</p>
+<p>We can sign in to your server only when its owner gives us support access under Server → License in the dashboard. That access ends by itself at the time the owner chose (14 days at most), or sooner if they remove it, and everything we do is in your audit log. We use what we see only to help with the problem you asked about.</p>
 <h3>Managed hosting</h3>
 <p>If we run the server for you, your data is on a server we manage on your behalf. We access it only to run, maintain and support it, and the details are in our agreement with you.</p>
 <h2>Who we share information with</h2>
@@ -49,7 +49,7 @@ description: What UndaMedia collects on this website and through Unda Media Serv
 <h2>How long we keep it</h2>
 <p>We keep messages for as long as we need them to answer you and, for customers, as part of our business records. You can ask us to delete your messages at any time, unless we must keep them by law.</p>
 <h2>Your choices</h2>
-<p>You can ask us what information we hold about you, ask us to correct it, or ask us to delete it. Email <a href="mailto:support@undamedia.com">support@undamedia.com</a> and we'll answer within 30 days. You can also complain to the data protection authority in your country.</p>
+<p>You can ask us what information we hold about you, ask us to correct it, or ask us to delete it. Email <a href="mailto:support@undamedia.com">support@undamedia.com</a> and we'll answer within 30 days. You can also complain to the Data Protection Commission in Ghana, or to the data protection authority in your own country.</p>
 <h2>Changes</h2>
 <p>If we change this policy we'll update it here and change the date at the top.</p>
 </div>

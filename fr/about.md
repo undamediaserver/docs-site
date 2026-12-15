@@ -29,7 +29,7 @@ description: UndaMedia fait Unda Media Server, le serveur de direct et de télé
 <h2>Nos engagements</h2>
 </div>
 <div class="m-grid m-grid-3">
-<div class="m-card"><h3>Vos données restent chez vous</h3><p>Unda tourne là où vous le choisissez. Vos flux, vos spectateurs et vos enregistrements ne passent jamais par nous, et il n'existe aucun accès caché : nous ne pouvons nous connecter que lorsque votre propriétaire nous donne un accès d'assistance, pour la durée qu'il choisit.</p></div>
+<div class="m-card"><h3>Vos données restent chez vous</h3><p>Unda tourne là où vous le choisissez. Vos flux, vos spectateurs et vos enregistrements ne passent jamais par nous, et il n'existe aucun accès caché : nous ne pouvons nous connecter que lorsque votre propriétaire nous donne un accès d'assistance, pour la durée qu'il choisit (14 jours au maximum).</p></div>
 <div class="m-card"><h3>Clairs sur ce qui est testé</h3><p>Notre documentation liste ce que nous avons testé, matériel par matériel, et nos <a href="/fr/guide/test-results">résultats de tests</a> donnent les chiffres.</p></div>
 <div class="m-card"><h3>Toujours en marche</h3><p>Un spectateur lent ou une destination en échec ne touche jamais les autres. Une sauvegarde est faite avant chaque mise à jour, et une licence n'arrête jamais un flux déjà en direct.</p></div>
 </div>

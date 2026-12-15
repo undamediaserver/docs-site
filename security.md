@@ -50,7 +50,7 @@ description: How to report a security problem in Unda Media Server, what we do w
 <div class="m-wrap m-prose m-legal">
 <h2>Your data stays on your server</h2>
 <p>Your streams, recordings, viewers and accounts stay on your server and never pass through us. The licence is a signed file checked there, with no activation call. Twice a day the server asks our download site whether a newer version exists (you can switch this off), and it shows only a release we signed.</p>
-<p>We can sign in to your server only when its owner gives us support access, for as long as they choose, and everything we do there is in your audit log. See the <a href="/privacy">privacy policy</a> for the details.</p>
+<p>We can sign in to your server only when its owner gives us support access, for a time they choose (14 days at most), and everything we do there is in your audit log. See the <a href="/privacy">privacy policy</a> for the details.</p>
 </div>
 </section>
 </div>
