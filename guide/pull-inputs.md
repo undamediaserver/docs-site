@@ -13,16 +13,19 @@ choose. Use it for:
 - **TV channels that only exist as an HLS link** or an MPEG-TS stream over
   HTTP (an IPTV provider, a partner's CDN, another server);
 - **another RTMP server** whose stream you want to relay;
-- **IP cameras** that only offer RTSP.
+- **IP cameras** that only offer RTSP;
+- **NDI® sources** on your network (vMix, OBS, NDI cameras): see
+  [NDI sources](/guide/ndi). NDI® is a registered trademark of Vizrt NDI AB
+  ([ndi.video](https://ndi.video/)).
 
 The stream is then like any other: watch it on the player page, restream it,
 record it, put it in a [multi-channel bundle](/guide/mpts) or a
 [TV output](/guide/udp), or use it as an extra input of a channel
 ([Channel inputs](/guide/channel-inputs)).
 
-Pull inputs are in the **Professional** and **Broadcast** packages (licence
-feature `pull`). They need **FFmpeg** on the server (`install.sh
---with-ffmpeg`; the Docker image has it). Only operators, admins and owners can
+Pull inputs are in the **Professional**, **TV Station** and **Broadcast** packages (licence
+feature `pull`). They need **FFmpeg** on the server (the installer adds it unless given
+`--no-ffmpeg`; the Docker image has it). Only operators, admins and owners can
 add them here. A channel's owner can also give their own channel a pull
 stream, from public HLS and HTTP links only, as one of its
 [inputs](/guide/channel-inputs).
@@ -38,6 +41,7 @@ paste the source address:
 | MPEG-TS or FLV over HTTP | `http://iptv.example.com:8080/live/user/pass/123.ts` |
 | RTMP | `rtmp://other-server.example.com/live/stream` (`rtmps://` too) |
 | RTSP camera | `rtsp://user:password@192.168.1.64:554/Streaming/Channels/101` (`rtsps://` too) |
+| NDI source | `ndi://STUDIO-PC (vMix - Output 1)`: pick it with **Find NDI sources** ([NDI sources](/guide/ndi)) |
 
 The stream goes live as soon as the source answers, usually within a few
 seconds. Its row shows the state, the bitrate, the picture size and, if the

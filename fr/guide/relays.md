@@ -49,7 +49,7 @@ Dans l'API : `POST /api/v1/relays` avec `{"name":"station","source":"udp://239.
 
 ## Modifier un relais {#changing-a-relay}
 
-**Edit**, sur un relais, ouvre ses réglages en dessous. Une adresse laissée vide garde celle qui est en place, phrase secrète comprise (la page n'affiche jamais une phrase secrète enregistrée : il n'y a rien à retaper) ; saisissez une adresse pour la remplacer, et retirez une destination avec la corbeille. Seul ce que vous changez redémarre :
+**Edit**, sur un relais, ouvre ses réglages en dessous, adresses remplies, phrases secrètes et secrets affichés `***` (la page ne contient jamais une phrase secrète enregistrée). Laissez `***` tel quel pour garder celle qui est enregistrée : elle est gardée tant que l'adresse reste la même, ou tant que seul change le port sur lequel Unda attend ; pour un autre émetteur ou récepteur, saisissez-la à nouveau. Changez une adresse pour la remplacer, et retirez une destination avec la corbeille. Une source HTTP n'est pas affichée en entier (son chemin peut être un jeton) : laissée vide, elle reste. Seul ce que vous changez redémarre :
 
 - Les destinations que vous gardez restent connectées : une chaîne qui en reçoit une ne voit aucune coupure pendant que vous ajoutez, remplacez ou retirez les autres.
 - Une nouvelle source, interface réseau ou liste d'émetteurs autorisés rouvre le côté réception : chaque destination ne reçoit rien pendant un instant. Si la nouvelle source ne peut pas s'ouvrir (son port est pris), le relais continue avec ses anciens réglages et la raison s'affiche.

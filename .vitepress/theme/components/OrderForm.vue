@@ -104,6 +104,7 @@ const FR_LABELS: Record<string, string> = {
 const FR_CHOICES: Record<string, string> = {
   // Packages' descriptions
   "5 live streams at the same time, 5 team members": "5 flux en direct simultanés, 5 membres de l'équipe",
+  "5 live streams at the same time, 5 team members, with the TV tools": "5 flux en direct simultanés, 5 membres de l'équipe, avec les outils TV",
   "15 live streams at the same time, 15 team members": "15 flux en direct simultanés, 15 membres de l'équipe",
   "50 live streams at the same time, 50 team members": "50 flux en direct simultanés, 50 membres de l'équipe",
   "the limits and tools below": "les limites et les outils ci-dessous",

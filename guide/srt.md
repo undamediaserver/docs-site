@@ -37,6 +37,19 @@ ffmpeg -re -i show.mp4 -c:v libx264 -g 60 -b:v 3M -c:a aac -f mpegts \
        "srt://tv.example.com:6000?streamid=publish:sk_…"
 ```
 
+Send H.264 video. AAC sound is carried as it is; MP2, AC-3, E-AC-3 or AAC in
+LATM packing (what broadcast encoders and TV outputs often send) is converted
+to AAC as it arrives, and the stream page's **Input** card says
+"converted from MP2". Converting needs FFmpeg on the server; without it the
+card says the sound isn't carried.
+
+A picture in HEVC (H.265) or MPEG-2 is converted to H.264 when the server's
+staff switch on **Convert pictures to H.264** on the stream page's **Sound &
+picture** tab. It costs processor time: from a quarter of a core to a whole
+core per channel, more for 1080p than for SD. With the switch off, viewers
+get the sound alone, and the Input card and an alert under Needs attention
+say why.
+
 The stream page's **Input** card shows a **Transport stream** line: what
 the encoder sends, checked against [TR 101 290](/guide/mpts#transport-stream-checks-tr-101-290)
 (priorities 1 and 2) while it publishes. Click it for the full report: lost

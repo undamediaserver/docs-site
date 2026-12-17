@@ -110,8 +110,9 @@ the PCR interval). Both are described in
   may show it with combing on movement. For a stream watched online, prefer a
   progressive format (720p50 or 1080p25). Interlaced MPEG-2 converted by Unda
   is deinterlaced.
-- **B-frames** are fine. Only low-latency WebRTC playback prefers a stream
-  without them; the stream's Output tab warns when it has them.
+- **B-frames** are fine. For low-latency WebRTC viewers Unda makes a copy
+  without them, which costs some CPU; the stream's Output tab says when a
+  stream has them.
 
 ### Audio
 

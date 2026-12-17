@@ -54,21 +54,27 @@ Unda runs on Linux, on Intel/AMD (x86-64) or ARM (arm64) processors.
 | HLS links and MPEG-TS over HTTP (IPTV providers, CDNs, other servers) | [Pull input](/guide/pull-inputs) | Tested with HLS and HTTP sources, a public HLS stream on the internet and another Unda server |
 | Another RTMP server | [Pull input](/guide/pull-inputs) | Tested (pulling from FFmpeg's RTMP server) |
 | ASI or SDI | — | Not supported; use an ASI-to-IP gateway or an SDI encoder in front |
-| NDI | — | Not supported |
+| OBS Studio with the DistroAV plugin | NDI® ([NDI sources](/guide/ndi)) | Tested (OBS 32) |
+| vMix, NDI Tools and other NDI software | NDI ([NDI sources](/guide/ndi)) | Should work |
+| NDI cameras (PTZ and others), including NDI\|HX | NDI ([NDI sources](/guide/ndi)) | Should work |
+
+NDI® is a registered trademark of Vizrt NDI AB: [ndi.video](https://ndi.video/).
 
 ### Video and audio formats
 
 | The source sends | What happens | Cost |
 |---|---|---|
 | H.264 video, AAC audio | Passed through as is, over any input | Almost nothing |
-| H.264 video, MP2 or AC-3 audio, or AAC packed as LATM/LOAS (UDP/RTP) | Audio converted to AAC | Very little |
-| MPEG-2 video (typical of broadcast encoders and IRDs) | Converted to H.264, interlaced pictures deinterlaced | 1 to 2 CPU cores per HD channel (see [sizing](#converting-the-cpu-or-gpu)) |
-| HEVC (H.265) video over UDP/RTP | Converted to H.264, like MPEG-2 | A little more than MPEG-2: HEVC is heavier to decode |
-| HEVC over RTMP or SRT | Not supported: send H.264 | — |
+| H.264 video, MP2, AC-3 or E-AC-3 audio, or AAC packed as LATM/LOAS (SRT, UDP/RTP) | Audio converted to AAC | Very little |
+| MPEG-2 video (typical of broadcast encoders and IRDs), over SRT or UDP/RTP | Converted to H.264 once switched on, interlaced pictures deinterlaced | A quarter of a core to 2 cores per channel, more for HD (see [sizing](#converting-the-cpu-or-gpu)) |
+| HEVC (H.265) video over SRT or UDP/RTP | Converted to H.264 once switched on, like MPEG-2 | A little more than MPEG-2: HEVC is heavier to decode |
+| HEVC over RTMP | Not supported: send H.264 | — |
 
-Conversion is done by a [Multi-channel input](/guide/mpts) with
-`transcode_video: true`, **also when the feed carries only one channel**. The
-plain [UDP input](/guide/udp) takes H.264 with AAC only.
+For one channel over [SRT](/guide/srt) or a [UDP input](/guide/udp), the
+staff switch on **Convert pictures to H.264** on the stream page's **Sound &
+picture** tab; until then the picture isn't carried, and the Input card and
+an alert say so. The channels of a bundle are converted by a
+[Multi-channel input](/guide/mpts) with `transcode_video: true`.
 
 Also good to know:
 
@@ -230,7 +236,7 @@ load before adding more.
 - **One server per installation:** Unda has no clustering, load balancing or
   automatic failover between servers. [Channel inputs](/guide/channel-inputs)
   protect against an encoder or a source failing, not the server.
-- **Not available yet:** NDI, SDI/ASI, and DRM (Widevine, FairPlay;
+- **Not available yet:** SDI/ASI, sending NDI out, and DRM (Widevine, FairPlay;
   [signed playback links](/guide/protect-playback) are available).
 
 If your equipment is marked "should work" or isn't listed, tell us what it is:

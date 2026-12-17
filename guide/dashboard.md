@@ -243,10 +243,11 @@ rewind), the programme **Guide** links, **API keys** (admins), the
 
 **Database backups** (Status tab, admins and owners) shows the newest daily
 copy, how many days are kept and when the next one is made. An owner can also
-**download a locked backup** to their own computer: a copy of the database
+**download a locked backup** to their own computer: a copy of the database,
+the playlists of 24/7 channels and backup playlists, and the licence file,
 locked with a passphrase they choose, after typing their password again. The
-dialog lists what is inside and what is left out (the licence file, who is
-signed in, pending invitations and viewer history). Restoring is one command
+dialog lists what is inside and what is left out (who is signed in, pending
+invitations, viewer history, videos and recordings). Restoring is one command
 on the server; see [Backups and upgrades](/guide/install#8-backups-and-upgrades).
 
 <a href="/screens/backup-download.webp"><img src="/screens/backup-download.webp" width="560" alt="Download a locked backup: what is inside and left out, a passphrase typed twice, and your password" loading="lazy"></a>

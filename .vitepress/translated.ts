@@ -10,8 +10,8 @@ export const TRANSLATED = new Set([
   "solutions/", "solutions/churches", "solutions/internet-tv", "solutions/production-companies", "solutions/iptv-operators",
   "guide/introduction", "guide/dashboard", "guide/earning", "guide/compatibility", "guide/test-results", "guide/releases", "guide/windows",
   "guide/streaming", "guide/watching", "guide/protect-playback", "guide/accounts", "guide/transcoding", "guide/recording", "guide/channel-inputs",
-  "guide/backup-encoder", "guide/playout", "guide/restreaming", "guide/srt", "guide/webrtc", "guide/udp", "guide/broadcast-encoders",
-  "guide/pull-inputs", "guide/mpts", "guide/relays", "guide/analyser", "guide/monitoring", "guide/license", "guide/troubleshooting",
+  "guide/backup-encoder", "guide/playout", "guide/squeeze-back", "guide/restreaming", "guide/srt", "guide/webrtc", "guide/udp", "guide/broadcast-encoders",
+  "guide/pull-inputs", "guide/ndi", "guide/mpts", "guide/relays", "guide/analyser", "guide/monitoring", "guide/license", "guide/troubleshooting",
   "blog/", "blog/how-many-viewers-can-one-server-carry", "blog/staying-on-air-when-the-encoder-fails", "blog/why-your-hls-stream-is-30-seconds-behind",
   "brand", "order", "glossary",
   // fr/privacy.md, fr/disclaimer.md and fr/security.md exist but are not

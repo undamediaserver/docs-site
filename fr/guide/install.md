@@ -15,7 +15,7 @@ Il vous faut :
 
 - un serveur Linux (4 vCPU, 8 Go de RAM et 100 Mbit/s ou plus en envoi suffisent pour une dizaine de flux 720p et quelques centaines de spectateurs, sans transcodage). Un PC Windows fonctionne aussi, par WSL ou Docker Desktop : voir [Unda sous Windows](/fr/guide/windows) ;
 - un nom DNS qui pointe vers lui, par exemple `tv.example.com` (nécessaire pour HTTPS) ;
-- l'**image Docker** d'Unda (`ghcr.io/localhostdeveloper/unda`) ou le **binaire** fourni par votre fournisseur, et votre **fichier de licence** (`quelquechose.license.json`). Sans licence, Unda fonctionne en mode évaluation pendant 30 jours : tout marche, jusqu'à 2 flux en direct et 2 comptes en plus du propriétaire.
+- l'**image Docker** d'Unda (`ghcr.io/undamediaserver/unda`) ou le **binaire** fourni par votre fournisseur, et votre **fichier de licence** (`quelquechose.license.json`). Sans licence, Unda fonctionne en mode évaluation pendant 30 jours : tout marche, jusqu'à 2 flux en direct et 2 comptes en plus du propriétaire.
 
 Les étapes :
 
@@ -42,7 +42,9 @@ Les étapes :
 curl -fsSL https://get.undamedia.com/install.sh | sudo bash -s -- --domain tv.example.com --email vous@example.com
 ```
 
-Elle s'arrête avant de modifier quoi que ce soit si un port est déjà pris ou si un téléchargement ne correspond pas à sa somme de contrôle. `--help` liste les options (`--staging`, `--with-ffmpeg`, les options de ports, `--cert-file`). Les façons manuelles suivent.
+Elle s'arrête avant de modifier quoi que ce soit si un port est déjà pris ou si un téléchargement ne correspond pas à sa somme de contrôle. `--help` liste les options (`--staging`, les options de ports, `--cert-file`, `--no-ffmpeg`, `--no-ndi`). Les façons manuelles suivent.
+
+Il installe aussi FFmpeg depuis les paquets du système quand il manque (le transcodage, les chaînes 24h/24, les images et les vumètres, les entrées récupérées et les sorties TV en ont besoin), et la prise en charge de NDI® pour recevoir des sources NDI : le programme compagnon d'Unda `unda-ndi`, la bibliothèque de NDI dans `/usr/local/lib/unda` (serveurs Intel/AMD 64 bits ; NDI ne publie pas de bibliothèque Linux pour les autres serveurs) et la bibliothèque cliente d'Avahi, dont NDI a besoin. `--no-ffmpeg` et `--no-ndi` les laissent de côté. NDI® est une marque déposée de Vizrt NDI AB : [ndi.video](https://ndi.video/).
 
 **Chaque version est signée** (depuis la v0.1.49). Le script d'installation vérifie la signature de la liste des sommes de contrôle de la version avant d'installer quoi que ce soit : un téléchargement modifié en route, ou sur le site de téléchargement lui-même, est refusé ; avec `--docker`, il récupère l'image par l'empreinte exacte que donne cette liste. Le script porte la clé publique qui lui sert à vérifier ; pour être sûr qu'il s'agit de la nôtre, comparez-la avec celle-ci (aussi présente dans chaque version sous le nom `unda-release.pub`) :
 
@@ -58,7 +60,7 @@ Pour vérifier une version à la main, dans son dossier : `openssl base64 -d -A
 
 ```bash
 cd "$(mktemp -d)" && pwd
-V=v0.1.50
+V=v0.1.51
 for f in install.sh SHA256SUMS SHA256SUMS.sig; do curl -fsSLO --proto '=https' "https://get.undamedia.com/$V/$f"; done
 printf '%s\n' '-----BEGIN PUBLIC KEY-----' 'MCowBQYDK2VwAyEAB1ecJf7qS5QmW0tNgROglMxl5ozWIk4HnHj8b1/EOVs=' '-----END PUBLIC KEY-----' > unda-release.pub
 openssl base64 -d -A -in SHA256SUMS.sig -out sig.bin
@@ -78,9 +80,31 @@ Vous devez voir `Signature Verified Successfully`, `install.sh: OK` et `install.
 curl -fsSL https://get.undamedia.com/install.sh | sudo bash -s -- --docker
 ```
 
-Une carte graphique Intel est confiée au conteneur pour le transcodage (l'image porte le pilote d'Intel sur les machines Intel/AMD 64 bits). Les cartes AMD et NVIDIA ne le sont pas : installez sans `--docker` pour en utiliser une.
+**Ajouter un domaine plus tard.** Faites pointer l'enregistrement `A` du domaine vers le serveur, puis relancez la même commande avec le domaine :
 
-**AlmaLinux, Rocky Linux et Red Hat Enterprise Linux** (testé sur AlmaLinux 10 avec SELinux actif) : la même commande en une ligne fonctionne après deux étapes à faire vous-même, parce que le script n'ouvre les ports que dans le pare-feu d'Ubuntu (ufw) et n'installe FFmpeg qu'avec `apt`, l'outil de Debian.
+```bash
+curl -fsSL https://get.undamedia.com/install.sh | sudo bash -s -- --docker --domain tv.example.com
+```
+
+Les comptes, les chaînes, les vidéos, la licence et vos propres réglages restent, et les encodeurs gardent les mêmes ports et les mêmes clés. Unda redémarre : les chaînes quittent l'antenne un instant. Le tableau de bord passe à `https://tv.example.com`. Si le certificat ne peut pas être obtenu (enregistrement `A` faux, port 80 ou 443 fermé), l'installateur remet tout comme avant et dit pourquoi. Deux choses changent avec un domaine : le multicast n'atteint plus Unda, et chaque entrée UDP, RTP ou RIST a besoin de son port sous `ports:` dans `/opt/unda/docker-compose.yml`.
+
+Une carte graphique Intel est confiée au conteneur pour le transcodage (l'image porte le pilote d'Intel sur les machines Intel/AMD 64 bits). Les cartes AMD ne le sont pas : installez sans `--docker` pour en utiliser une.
+
+**Une carte NVIDIA dans Docker.** Quand le pilote de la carte fonctionne (`nvidia-smi` répond ; sous Windows avec WSL, le pilote Windows habituel de NVIDIA suffit), le script ajoute le kit conteneur de NVIDIA (les paquets de NVIDIA) et confie la carte à Unda, qui encode alors dessus de lui-même (Server → Transcoding l'affiche). Les lignes de la carte vont dans `/opt/unda/docker-compose.override.yml`, que Docker lit à côté de `docker-compose.yml`. Le script n'installe jamais le pilote lui-même ; sans pilote qui fonctionne, Unda transcode sur le processeur et le script dit pourquoi : installez le pilote, puis relancez le script. Chaque lancement vérifie la carte à nouveau : il la confie à une installation faite avant, et si la carte a été retirée ou si son pilote ne fonctionne plus, il retire les lignes de la carte, pour qu'Unda démarre sur le processeur (Docker ne démarre pas un conteneur qui demande une carte NVIDIA qu'il ne peut pas donner). Une autre carte NVIDIA à sa place, ou une deuxième, ne demande rien : les lignes désignent toutes les cartes NVIDIA. Si `docker-compose.override.yml` est un fichier à vous, le script n'y touche pas : ajoutez ces lignes à son service `unda`, puis `sudo docker compose up -d` :
+
+```yaml
+    environment:
+      NVIDIA_DRIVER_CAPABILITIES: all
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+```
+
+**AlmaLinux, Rocky Linux et Red Hat Enterprise Linux** (testé sur AlmaLinux 10 avec SELinux actif) : la même commande en une ligne fonctionne après deux étapes à faire vous-même (une troisième pour NDI), parce que le script n'ouvre les ports que dans le pare-feu d'Ubuntu (ufw) et n'installe FFmpeg et la bibliothèque cliente d'Avahi qu'avec `apt`, l'outil de Debian.
 
 1. Si firewalld est actif (`systemctl is-active firewalld` répond `active`), ouvrez-y les ports d'Unda :
 
@@ -101,7 +125,13 @@ Une carte graphique Intel est confiée au conteneur pour le transcodage (l'image
 
    En version 9, prenez `rpmfusion-free-release-9`. Sur Red Hat Enterprise Linux, activez EPEL comme l'explique la documentation de Red Hat, puis les deux dernières lignes.
 
-Lancez ensuite la commande en une ligne ci-dessus, sans `--with-ffmpeg`.
+3. Pour NDI, ajoutez la bibliothèque cliente d'Avahi, dont la bibliothèque Linux de NDI a besoin :
+
+   ```bash
+   sudo dnf install -y avahi-libs
+   ```
+
+Lancez ensuite la commande en une ligne ci-dessus. Le script trouve FFmpeg et la bibliothèque d'Avahi en place et n'installe que les fichiers d'Unda.
 
 **Alpine Linux** (testé sur Alpine 3.24) : Unda y tourne dans Docker. L'installation en service demande systemd, qu'Alpine n'utilise pas : la commande habituelle s'arrête donc avec « systemd is required » et ne modifie rien. En root, installez Docker depuis les paquets d'Alpine et faites-le démarrer avec le serveur (`iproute2` fournit au script `ss`, avec lequel il vérifie les ports), puis lancez le script avec `--docker` :
 
@@ -124,7 +154,7 @@ curl -fsSL https://get.undamedia.com/install.sh | sudo bash -s -- --domain tv.ex
 - **Avec un autre serveur web,** il affiche ce qu'il faut transmettre.
 - **Le port RTMP 1935 est pris aussi** (un autre serveur média) ? Ajoutez `--rtmp-port 1936` ; les encodeurs utilisent alors `rtmp://tv.example.com:1936/live`.
 - **RTMPS est désactivé :** le certificat est celui du serveur web.
-- **Les cartes graphiques** fonctionnent comme dans toute installation en service. Contrairement à Docker, une carte NVIDIA peut être utilisée : installez FFmpeg avec `--with-ffmpeg`.
+- **Les cartes graphiques** fonctionnent comme dans toute installation en service : une carte NVIDIA peut être utilisée (le script ajoute le FFmpeg d'Ubuntu, qui sait encoder dessus).
 
 Seuls RTMP, SRT et WebRTC sont à ouvrir dans un pare-feu ; jamais le port qui suit `--behind-proxy`. Un autre programme sur les ports 80 et 443 qui n'est pas un serveur web capable de transmettre un nom ? Donnez plutôt à Unda d'autres ports et un fichier de certificat : voir « Partager un serveur » dans la [section 2](#2-https-options).
 
@@ -142,8 +172,9 @@ Créez un dossier, par exemple `/opt/unda`, avec ces deux fichiers.
 ```yaml
 services:
   unda:
-    image: ghcr.io/localhostdeveloper/unda:v0.1.50   # version la plus récente : voir les notes de version
+    image: ghcr.io/undamediaserver/unda:v0.1.51   # version la plus récente : voir les notes de version
     restart: unless-stopped
+    stop_grace_period: 30s     # le temps de finir enregistrements et fichiers avant que Docker ne l'arrête
     ports:
       - "443:8443"          # HTTPS : tableau de bord, pages de lecture, HLS
       - "80:8080"           # HTTP : redirige vers HTTPS, répond à Let's Encrypt
@@ -263,7 +294,7 @@ Les commandes d'administration se lancent toujours **en tant qu'utilisateur `und
 sudo -u unda unda admin -config /etc/unda/unda.yaml list-users
 ```
 
-Le transcodage (une qualité adaptée à chaque spectateur) demande FFmpeg sur le serveur (`sudo apt install ffmpeg`, ou `install.sh --with-ffmpeg`) ; l'image Docker l'a déjà. Activez-le dans le tableau de bord sous **Server → Transcoding**, qui liste les encodeurs de ce serveur (le processeur, et les cartes graphiques NVIDIA, Intel ou autres), chacun testé. Sur un serveur NVIDIA, installez d'abord le pilote NVIDIA de façon que `nvidia-smi` fonctionne, et utilisez un FFmpeg compilé avec NVENC. Quand une carte de la machine n'est pas utilisable, la page dit pourquoi sous la liste. Les installations faites avant la v0.1.41 cachent les cartes graphiques à Unda (`PrivateDevices=true`) et bloquent les sockets locaux dont l'encodeur de NVIDIA a besoin (`AF_UNIX`) : relancez `install.sh` (il écrit la nouvelle unité), ou
+Le transcodage (une qualité adaptée à chaque spectateur) demande FFmpeg sur le serveur : le script l'ajoute, sauf avec `--no-ffmpeg` (ou `sudo apt install ffmpeg`) ; l'image Docker l'a déjà. Activez-le dans le tableau de bord sous **Server → Transcoding**, qui liste les encodeurs de ce serveur (le processeur, et les cartes graphiques NVIDIA, Intel ou autres), chacun testé. Sur un serveur NVIDIA, installez d'abord le pilote NVIDIA de façon que `nvidia-smi` fonctionne, et utilisez un FFmpeg compilé avec NVENC. Quand une carte de la machine n'est pas utilisable, la page dit pourquoi sous la liste. Les installations faites avant la v0.1.41 cachent les cartes graphiques à Unda (`PrivateDevices=true`) et bloquent les sockets locaux dont l'encodeur de NVIDIA a besoin (`AF_UNIX`) : relancez `install.sh` (il écrit la nouvelle unité), ou
 
 ```bash
 sudo mkdir -p /etc/systemd/system/unda.service.d
@@ -404,8 +435,9 @@ Si un port apparaît, choisissez-en un autre de libre et changez-le partout ci-d
 ```yaml
 services:
   unda:
-    image: ghcr.io/localhostdeveloper/unda:v0.1.50   # version la plus récente : voir les notes de version
+    image: ghcr.io/undamediaserver/unda:v0.1.51   # version la plus récente : voir les notes de version
     restart: unless-stopped
+    stop_grace_period: 30s     # le temps de finir enregistrements et fichiers avant que Docker ne l'arrête
     ports:
       - "127.0.0.1:8090:8090"   # tableau de bord, pages de lecture, HLS : seul nginx sur ce serveur l'atteint
       - "1936:1936"             # RTMP (l'autre serveur média garde le 1935)
@@ -657,9 +689,9 @@ Il en va de même pour les sorties UDP et RTP : ce qu'elles envoient peut être
 
 ## 8. Sauvegardes et mises à jour {#8-backups-and-upgrades}
 
-Tout ce qui ne peut pas être recréé se trouve dans le dossier des données (`/var/lib/unda/state` ou le volume Docker `/data/state`) : `unda.db` contient les comptes, les chaînes et leurs clés, les clés d'API, les réglages et le journal d'audit. `license.json` est la licence. `acme/` contient les certificats HTTPS (on peut les obtenir à nouveau, mais les garder évite les limites de Let's Encrypt). Les enregistrements sont à part (`recordings_dir`).
+Tout ce qui ne peut pas être recréé se trouve dans le dossier des données (`/var/lib/unda/state` ou le volume Docker `/data/state`) : `unda.db` contient les comptes, les chaînes et leurs clés, les clés d'API, les réglages et le journal d'audit. `license.json` est la licence. `playout/` contient les listes de lecture des chaînes 24/7 et les listes de secours des chaînes en direct, `ads/` les publicités du squeeze-back. `acme/` contient les certificats HTTPS (on peut les obtenir à nouveau, mais les garder évite les limites de Let's Encrypt). Les enregistrements (`recordings_dir`) et les vidéos envoyées (`media_dir` : `/var/lib/unda/media`, ou `/data/media` dans le volume Docker) sont à part, tout comme vos réglages dans `/etc/unda`.
 
-**Les copies quotidiennes sont automatiques.** Tant qu'il tourne, Unda copie la base de données une fois par jour dans `state/backups/daily-<date>.db` du dossier des données (`/var/lib/unda/state/backups`, ou `/data/state/backups` dans le volume Docker) et garde les sept plus récentes. Server → Status dans le tableau de bord montre la copie la plus récente ; une copie qui échoue (une copie laisse toujours 1 Go de libre sur le disque) y est une alerte. Pour en garder plus, ou aucune (une autre sauvegarde couvre la base de données) :
+**Les copies quotidiennes sont automatiques.** Tant qu'il tourne, Unda copie la base de données une fois par jour, avec les listes de lecture, les publicités en image et le fichier de licence dans le même fichier, dans `state/backups/daily-<date>.db` du dossier des données (`/var/lib/unda/state/backups`, ou `/data/state/backups` dans le volume Docker) et garde les sept plus récentes. Server → Status dans le tableau de bord montre la copie la plus récente ; une copie qui échoue (une copie laisse toujours 1 Go de libre sur le disque) y est une alerte. Pour en garder plus, ou aucune (une autre sauvegarde couvre la base de données) :
 
 ```yaml
 backups:
@@ -667,18 +699,24 @@ backups:
   # disabled: true
 ```
 
-**Copiez-les hors du serveur.** Ces copies sont sur le disque du serveur lui-même : un disque ou un serveur perdu les emporte avec lui. Copiez régulièrement le dossier et `license.json` sur une autre machine, par exemple chaque nuit depuis la crontab du serveur :
+**Copiez-les hors du serveur.** Ces copies sont sur le disque du serveur lui-même : un disque ou un serveur perdu les emporte avec lui. Copiez-les régulièrement sur une autre machine, avec les listes de lecture telles qu'elles sont aujourd'hui, vos réglages et les vidéos envoyées, par exemple chaque nuit depuis la crontab du serveur :
 
 ```bash
 # installation systemd (en root)
-tar czf - -C /var/lib/unda/state backups license.json | \
+tar czf - -C /var/lib/unda state/backups state/playout state/ads media -C / etc/unda | \
   ssh backup@backup.example.com "cat > unda-$(date +%F).tgz"
-# Docker
-docker compose exec -T unda tar czf - -C /data/state backups license.json | \
+# Docker, depuis le dossier de docker-compose.yml (/opt/unda pour une
+# installation avec install.sh --docker), le volume puis ce dossier (vos réglages)
+docker compose exec -T unda tar czf - -C /data state/backups state/playout state/ads media | \
   ssh backup@backup.example.com "cat > unda-$(date +%F).tgz"
+tar czf - . | ssh backup@backup.example.com "cat > unda-settings-$(date +%F).tgz"
 ```
 
-**Ou téléchargez une sauvegarde verrouillée sur votre ordinateur.** Sur Server → Status, un propriétaire peut télécharger une copie de la base de données verrouillée par une phrase secrète de son choix, après avoir saisi à nouveau son mot de passe (et son code de connexion en deux étapes). Sans la phrase secrète, le fichier n'ouvre rien : il ne craint rien sur un portable ou dans un stockage en ligne ; gardez la phrase secrète ailleurs (un gestionnaire de mots de passe). Elle contient les comptes, les chaînes et leurs clés, tous les réglages et les journaux ; elle laisse de côté le fichier de licence, les personnes connectées, les blocages de connexion, les invitations en attente et l'historique des spectateurs. Six au plus peuvent être téléchargées par heure, et chacune figure dans le journal d'audit.
+Retirez `media` si vos vidéos sont gardées ailleurs : il peut être volumineux. Ajoutez le dossier des enregistrements si vous en avez besoin. Un serveur sans chaînes 24/7 n'a pas encore de dossier `playout` : tar le signale et copie le reste.
+
+**Publicités du squeeze-back :** les images (PNG) sont dans les copies, jusqu'à 128 Mo au total, les plus récentes d'abord. Les vidéos (MOV) sont trop lourdes et n'y sont jamais : le dossier `state/ads` de la commande ci-dessus les contient. À la restauration, Unda nomme les publicités dont il n'a pas les fichiers : remettez le dossier `state/ads` de l'ancien serveur avant de démarrer Unda, ou ajoutez-les de nouveau et choisissez-les de nouveau dans leurs coupures.
+
+**Ou téléchargez une sauvegarde verrouillée sur votre ordinateur.** Sur Server → Status, un propriétaire peut télécharger une copie de la base de données verrouillée par une phrase secrète de son choix, après avoir saisi à nouveau son mot de passe (et son code de connexion en deux étapes). Sans la phrase secrète, le fichier n'ouvre rien : il ne craint rien sur un portable ou dans un stockage en ligne ; gardez la phrase secrète ailleurs (un gestionnaire de mots de passe). Elle contient les comptes, les chaînes et leurs clés, tous les réglages, les journaux, les listes de lecture des chaînes 24/7 et les listes de secours, et le fichier de licence ; elle laisse de côté les personnes connectées, les blocages de connexion, les invitations en attente, l'historique des spectateurs, ainsi que les vidéos et les enregistrements. Six au plus peuvent être téléchargées par heure, et chacune figure dans le journal d'audit.
 
 Pour faire vous-même une copie à tout moment (avant un gros changement), la commande de sauvegarde peut tourner pendant que le serveur fonctionne :
 
@@ -691,9 +729,9 @@ docker compose exec unda unda admin -config /etc/unda/unda.yaml \
   backup /data/backup-$(date +%F).db
 ```
 
-Le fichier de sauvegarde ne doit pas exister déjà (il n'est jamais écrasé), d'où la date dans son nom. La base de données contient les clés de flux : gardez les sauvegardes aussi privées que le serveur.
+Le fichier de sauvegarde ne doit pas exister déjà (il n'est jamais écrasé), d'où la date dans son nom. Comme les copies quotidiennes, il contient les listes de lecture, les publicités en image et le fichier de licence. La base de données contient les clés de flux : gardez les sauvegardes aussi privées que le serveur.
 
-**Restaurer :** arrêtez Unda, puis `unda admin restore` remet une sauvegarde en place : une sauvegarde verrouillée téléchargée depuis le tableau de bord (il demande la phrase secrète) ou une copie simple (une copie quotidienne, une copie d'avant mise à jour, `unda admin backup`). La base de données qu'elle remplace est conservée dans `state/backups/pre-restore-<time>/`, et une phrase secrète erronée ou un fichier endommagé ne change rien. Tout le monde se reconnecte ensuite. Sur un nouveau serveur, installez aussi `license.json` : il ne fait pas partie des sauvegardes.
+**Restaurer :** arrêtez Unda, puis `unda admin restore` remet une sauvegarde en place : une sauvegarde verrouillée téléchargée depuis le tableau de bord (il demande la phrase secrète) ou une copie simple (une copie quotidienne, une copie d'avant mise à jour, `unda admin backup`). Elle remet aussi les listes de lecture des chaînes 24/7 et les listes de secours, et le fichier de licence quand le serveur n'en a pas (une licence déjà présente est gardée : elle peut être plus récente). La base de données et les listes de lecture qu'elle remplace sont conservées dans `state/backups/pre-restore-<time>/`, et une phrase secrète erronée ou un fichier endommagé ne change rien. Tout le monde se reconnecte ensuite. Les vidéos et les enregistrements ne font pas partie des sauvegardes : recopiez ces dossiers vous-même. Une copie faite avant une mise à jour, ou par Unda v0.1.50 ou plus ancien, ne contient pas de listes de lecture : la restauration laisse alors celles du serveur telles quelles.
 
 ```bash
 # systemd : copiez d'abord le fichier sur le serveur (scp unda-backup-….unda-backup vous@serveur:/tmp/)
@@ -710,7 +748,7 @@ docker compose start unda
 
 La phrase secrète reste visible pendant la saisie ; pour l'éviter, faites-la passer par un tube (`printf '%s\n' "$PASSPHRASE" | … restore FILE`, en ajoutant `-T` après `docker compose run`). La commande refuse de s'exécuter pendant qu'Unda tourne, et en root quand le dossier des données appartient à l'utilisateur du service (lancez-la avec `sudo -u unda`, comme ci-dessus, pour que le fichier restauré reste à Unda).
 
-Sans la commande (une copie simple seulement) :
+Sans la commande (une copie simple seulement ; les listes de lecture qu'elle contient y restent, utilisez donc la commande quand vous en avez besoin) :
 
 ```bash
 sudo systemctl stop unda
@@ -764,6 +802,31 @@ sudo systemctl restart unda    # les encodeurs se reconnectent d'eux-mêmes
 Une mise à jour d'Unda ou un redémarrage du serveur fait de même.
 
 ---
+
+### Passer de Docker à l'installation normale {#moving-from-docker-to-the-normal-install}
+
+Lancée par-dessus un Unda dans Docker, la commande d'installation normale s'arrête sans rien changer : elle créerait un second Unda, vide, à côté du premier. Pour déménager avec tout son contenu (comptes, chaînes, vidéos, enregistrements, licence et certificat), sur la même machine :
+
+```bash
+# 1. Arrêter Unda dans Docker et copier ses données
+cd /opt/unda
+sudo docker compose stop
+sudo docker compose cp unda:/data /var/lib/unda-from-docker
+sudo docker compose down          # n'ajoutez jamais -v : cela efface les données
+# 2. Installer normalement
+curl -fsSL https://get.undamedia.com/install.sh | sudo bash -s -- --domain tv.example.com
+# 3. Mettre vos données à la place des nouvelles, vides
+sudo systemctl stop unda
+for d in state media recordings; do
+  [ -d /var/lib/unda-from-docker/$d ] || continue
+  [ ! -e /var/lib/unda/$d ] || sudo mv /var/lib/unda/$d /var/lib/unda/$d.empty
+  sudo mv /var/lib/unda-from-docker/$d /var/lib/unda/$d
+done
+sudo chown -R unda:unda /var/lib/unda
+sudo systemctl start unda
+```
+
+À l'étape 2, l'installateur prévient que l'installation Docker n'est pas reprise : c'est le travail de l'étape 3. Connectez-vous avec le compte que vous avez déjà (le lien affiché par l'installateur est pour le serveur vide : laissez-le). Les chaînes sont hors antenne de l'étape 1 à la fin ; avec beaucoup de vidéos, la copie prend du temps et demande autant de place libre qu'elles en occupent. Si vous avez modifié `/opt/unda/unda.yaml`, faites les mêmes changements dans `/etc/unda/unda.yaml`. Docker garde sa copie : vous pouvez revenir en arrière (`sudo systemctl disable --now unda`, puis `sudo docker compose up -d` dans `/opt/unda`). Quand tout va bien, effacez-la : `sudo docker volume rm unda_unda-data`.
 
 ## 9. Si quelqu'un est bloqué {#9-if-someone-is-locked-out}
 
@@ -826,7 +889,9 @@ L'installateur s'arrête avant d'écrire quoi que ce soit d'Unda quand quelque c
 | Le tableau de bord reste sur « Reconnecting… » derrière nginx | Ajoutez `proxy_buffering off` (les mises à jour en direct sont une réponse de longue durée) |
 | Une destination SRT échoue sans cesse : « no answer », « server didn't respond » | Rien n'écoute sur cette adresse et ce port, un pare-feu bloque l'UDP en route, ou le récepteur est occupé : la plupart des récepteurs SRT n'acceptent qu'un appelant à la fois, et un autre appelant le tient (une analyse de la même adresse sous **Broadcast → Analyse**, un autre serveur, une connexion qui n'a pas encore expiré). Arrêtez l'autre appelant, puis désactivez et réactivez la destination : elle réessaie aussitôt. Le bouton **Logs** de la chaîne télécharge toutes les lignes qui concernent cette adresse |
 | **Server → Transcoding** : `nvidia-smi failed: No devices were found` | Le pilote NVIDIA est chargé mais ne peut pas démarrer la carte (`sudo dmesg \| grep NVRM` affiche `RmInitAdapter failed`). Si `nvidia-smi -L` échoue aussi chez vous, la cause est la machine, pas Unda. Essayez un autre pilote propriétaire que propose `ubuntu-drivers list` (`sudo apt install nvidia-driver-580`, redémarrez ; réinstaller le précédent revient en arrière) ; les pilotes `-open` ne font tourner que les cartes de 2018 et après. Ensuite le BIOS (« Above 4G Decoding », une mise à jour) ou un autre emplacement ; sur un serveur cloud, cela relève du fournisseur : envoyez-lui la ligne `RmInitAdapter failed` et demandez-lui de réinitialiser la carte sur son hôte. Détails : [Quand votre carte graphique n'apparaît pas](/fr/guide/transcoding#when-your-graphics-card-isnt-listed) dans le guide du transcodage |
-| Une carte NVIDIA ou AMD n'est pas utilisée dans Docker | L'image Docker d'Unda n'a pas d'encodeur NVIDIA ni de pilote AMD (Intel fonctionne avec `devices: [/dev/dri]`). Installez sans Docker ; à côté d'un autre serveur web, avec `--behind-proxy` |
+| Unda dans Docker ne démarre plus après le retrait d'une carte NVIDIA ou une panne de son pilote (`docker compose logs` cite `nvidia-container-cli`) | Relancez le script d'installation : il retire les lignes de la carte et Unda démarre sur le processeur. Ou tout de suite : `cd /opt/unda && sudo rm docker-compose.override.yml && sudo docker compose up -d` |
+| Une carte NVIDIA n'est pas utilisée dans Docker | Vérifiez `nvidia-smi` sur la machine, puis relancez le script : il prépare la carte quand le pilote fonctionne (« Une carte NVIDIA dans Docker ») |
+| Une carte AMD n'est pas utilisée dans Docker | L'image Docker d'Unda n'a pas de pilote AMD (Intel fonctionne avec `devices: [/dev/dri]`). Installez sans Docker ; à côté d'un autre serveur web, avec `--behind-proxy` |
 | Un encodeur est refusé avec « license limit » | La limite de flux simultanés de la licence est atteinte (ou les 2 de l'évaluation). Voir **Server → License** |
 | L'encodeur est refusé alors que la clé semble bonne | La clé de la chaîne a été remplacée (**New key**), ou la chaîne a été supprimée. Copiez à nouveau la clé depuis **Channels** |
 | « … is at schema version N, newer than this build knows » | Une version plus ancienne a été lancée sur la base de données d'une plus récente : restaurez la sauvegarde d'avant la mise à jour ou utilisez la version plus récente |
@@ -870,14 +935,16 @@ sudo systemctl disable --now unda
 sudo systemctl disable --now unda-cert-sync.timer 2>/dev/null   # seulement avec --cert-file
 sudo rm -f /etc/systemd/system/unda.service \
   /etc/systemd/system/unda-cert-sync.service /etc/systemd/system/unda-cert-sync.timer \
-  /usr/local/sbin/unda-cert-sync /usr/local/bin/unda /etc/needrestart/conf.d/unda.conf
+  /usr/local/sbin/unda-cert-sync /usr/local/bin/unda /usr/local/bin/unda-ndi \
+  /etc/needrestart/conf.d/unda.conf
+sudo rm -rf /usr/local/lib/unda   # la bibliothèque de NDI, installée pour Unda
 sudo systemctl daemon-reload
 sudo rm -r /etc/unda        # configuration, fichier de secrets, copies des certificats
 sudo rm -r /var/lib/unda    # irréversible : comptes, enregistrements, médias, sauvegardes, certificats
 sudo userdel unda
 ```
 
-FFmpeg (`--with-ffmpeg`) reste installé, car d'autres programmes peuvent l'utiliser : `sudo apt remove ffmpeg` si rien ne s'en sert.
+FFmpeg et la bibliothèque cliente d'Avahi (`libavahi-client3`), que le script ajoute, restent installés, car d'autres programmes peuvent les utiliser : `sudo apt remove ffmpeg` si rien ne s'en sert.
 
 ### Pare-feu {#firewall}
 

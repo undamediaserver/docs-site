@@ -110,12 +110,13 @@ description: "Unda Media Server diffuse vos directs sur tous les écrans depuis 
 <div class="m-wrap">
 <div class="m-head m-center">
 <h2>Offres et prix</h2>
-<p>Chaque offre est le serveur complet, avec des spectateurs illimités. Elles diffèrent par le nombre de directs simultanés et le nombre de personnes qui peuvent se connecter.</p>
+<p>Chaque offre est le serveur complet, avec des spectateurs illimités. Elles diffèrent par le nombre de directs simultanés, le nombre de personnes qui peuvent se connecter et les outils activés.</p>
 </div>
-<div class="m-grid m-grid-3">
+<div class="m-grid m-grid-4">
 <a class="m-card" href="/fr/packages"><h3>Starter</h3><p>20 $ par mois. 5 directs · 5 membres d'équipe. Pour une église, une école ou une production.</p><span class="m-more">Voir ce qui est inclus →</span></a>
-<a class="m-card" href="/fr/packages"><h3>Professional</h3><p>15 directs · 15 membres d'équipe. Qualité adaptative, chaînes 24h/24 et encodeur de secours.</p><span class="m-more">Voir ce qui est inclus →</span></a>
-<a class="m-card" href="/fr/packages"><h3>Broadcast</h3><p>50 directs · 50 membres d'équipe. Tout, y compris UDP, RTP et les sorties TV.</p><span class="m-more">Voir ce qui est inclus →</span></a>
+<a class="m-card" href="/fr/packages"><h3>Professional</h3><p>79 $ par mois. 15 directs · 15 membres d'équipe. Qualité adaptative, chaînes 24h/24 et encodeur de secours.</p><span class="m-more">Voir ce qui est inclus →</span></a>
+<a class="m-card" href="/fr/packages"><h3>TV Station</h3><p>99 $ par mois. 5 directs · 5 membres d'équipe. Tous les outils TV, pour une station avec une ou deux chaînes.</p><span class="m-more">Voir ce qui est inclus →</span></a>
+<a class="m-card" href="/fr/packages"><h3>Broadcast</h3><p>Dès 399 $ par mois. 50 directs · 50 membres d'équipe. Tous les outils, pour beaucoup de chaînes.</p><span class="m-more">Voir ce qui est inclus →</span></a>
 </div>
 </div>
 </section>

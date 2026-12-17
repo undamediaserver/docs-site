@@ -9,6 +9,8 @@ Une chaîne de diffusion transforme des fichiers vidéo en une chaîne qui ne s'
 
 La chaîne est un flux ordinaire. Les spectateurs la regardent sur `/watch/tv1`, elle peut être rediffusée sur YouTube, enregistrée, recevoir le débit adaptatif ou entrer dans un bouquet multi-chaînes, exactement comme le flux d'un encodeur.
 
+Pour des coupures publicitaires où le programme se réduit dans un cadre, et pour un bandeau d'actualités en bas de l'image, voir [Publicités en squeeze-back et bandeau défilant](/fr/guide/squeeze-back).
+
 ## Créer une chaîne {#setting-up-a-channel}
 
 Tout se fait dans le tableau de bord, par les opérateurs et au-dessus, ou par un client qui fait tourner sa propre chaîne (voir [Des chaînes pour vos clients](#channels-for-your-clients)) :
@@ -91,7 +93,7 @@ Elle reste en pause après un redémarrage du serveur (une chaîne définie dans
 
 ### Le logo de la chaîne {#the-channels-logo}
 
-La carte **Logo** de la page de la chaîne place votre logo sur l'image de la chaîne, dans un coin. Choisissez un PNG (de préférence avec un fond transparent) ou un JPEG de 5 Mo au plus, choisissez le coin, la taille et l'opacité, et cliquez sur **Save logo**. À côté des réglages, vous voyez l'image actuelle de la chaîne, avec le logo là où il ira ; il bouge à mesure que vous changez les réglages.
+La carte **Logo**, dans l'onglet **Graphics** de la page de la chaîne, place votre logo sur l'image de la chaîne, dans un coin. Choisissez un PNG (de préférence avec un fond transparent) ou un JPEG de 5 Mo au plus, choisissez le coin, la taille et l'opacité, et cliquez sur **Save logo**. À côté des réglages, vous voyez l'image actuelle de la chaîne, avec le logo là où il ira ; il bouge à mesure que vous changez les réglages.
 
 [![La carte Logo : l'image de la chaîne avec le logo dans son coin, et l'image, le coin, la taille et l'opacité](/screens/logo.webp)](/screens/logo.webp)
 
@@ -161,6 +163,7 @@ items:
     in: "00:00:30"           # sauter les 30 premières secondes
     out: "01:35:00"          # s'arrêter ici
   - media: series-ep1.mp4    # dans la boucle
+    no_crawler: true         # le bandeau reste masqué pendant ce programme
   - media: news.mp4
     at: "19:00"              # chaque jour à 19 h
   - media: weather.mp4

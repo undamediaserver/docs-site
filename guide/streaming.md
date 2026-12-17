@@ -91,16 +91,19 @@ ffmpeg -re -stream_loop -1 -i show.mp4 -c:v libx264 -preset veryfast -g 60 -b:v 
 ## Hardware encoders and IP cameras
 
 Anything that can push **RTMP**, **SRT** or **MPEG-TS over UDP** works, as long as
-it sends **H.264 video and AAC audio**. For UDP inputs see
+it sends **H.264 video**. AAC sound is carried as it is. Over SRT and UDP,
+sound in MP2, AC-3, E-AC-3 or AAC in LATM packing is converted to AAC as it
+arrives, and an HEVC or MPEG-2 picture is converted to H.264 once the staff
+switch that on for the channel (Sound & picture tab). For UDP inputs see
 [UDP / MPEG-TS](/guide/udp).
 
 ## What the server accepts
 
 | | |
 |---|---|
-| Video | H.264 (any profile), any size up to 4K for adaptive bitrate |
-| Audio | AAC |
-| Not supported | H.265/HEVC, AV1, Opus over RTMP (RTSP cameras and HLS links: see [pull inputs](/guide/pull-inputs)) |
+| Video | H.264 (any profile), any size up to 4K for adaptive bitrate; over SRT and UDP/RTP also HEVC and MPEG-2, converted to H.264 once switched on |
+| Audio | AAC; over SRT and UDP/RTP also MP2, AC-3, E-AC-3 and AAC in LATM packing, converted to AAC as they arrive |
+| Not supported | H.265/HEVC over RTMP, AV1, Opus over RTMP (RTSP cameras and HLS links: see [pull inputs](/guide/pull-inputs)) |
 
 A second encoder using the same key while the channel is live is refused, so
 two people cannot accidentally fight over one channel.

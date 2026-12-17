@@ -14,7 +14,7 @@ description: "Recevez des chaînes en UDP, RTP, SRT ou RIST, séparez les flux m
 <a class="m-btn m-btn-primary" href="/fr/contact">Demander un prix</a>
 <a class="m-btn m-btn-ghost" href="/fr/guide/mpts">Lire le guide</a>
 </div>
-<div class="m-included">Inclus dans <a href="/fr/packages">Broadcast</a></div>
+<div class="m-included">Inclus dans <a href="/fr/packages">TV Station</a><a href="/fr/packages">Broadcast</a></div>
 </div>
 </section>
 <section class="m-section">

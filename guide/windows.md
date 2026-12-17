@@ -22,7 +22,7 @@ that machine is connected to your network and how it starts.
 | Other machines reach Unda on the PC's address | Yes | Yes (mirrored networking) | Yes, on the ports you publish |
 | Multicast in and out (UDP/RTP from encoders, IRDs, set-top boxes) | Yes | Out: yes, in use (a TV output to a station's SRT gateway). In: should work, through the same mirrored networking | Out with the [unda-mcast helper](#multicast-out-the-unda-mcast-helper); not in |
 | The dashboard sees each viewer's real address | Yes | Yes | No: every viewer shows Docker's own address, so per-address limits and the Sessions page can't tell viewers apart |
-| Encodes on a graphics card | Yes (NVIDIA; Intel should work) | No: the CPU | No: the CPU |
+| Encodes on a graphics card | Yes (NVIDIA; Intel should work) | Yes, an NVIDIA card, once chosen on Server → Transcoding (Unda never takes it by itself: on a PC running vMix, leave the card to vMix) | No: the CPU |
 | Cost | Free | Free (part of Windows) | Docker's paid plan for larger companies |
 
 **Our advice:**

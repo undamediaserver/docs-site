@@ -58,7 +58,7 @@ onMounted(() => {
   started.value = Date.now();
   // The Packages page links here with ?package=<name>; only known names.
   const want = new URLSearchParams(location.search).get("package");
-  if (want && ["Starter", "Professional", "Broadcast", "Custom"].includes(want) && !message.value) message.value = T.interested(want);
+  if (want && ["Starter", "Professional", "TV Station", "Broadcast", "Custom"].includes(want) && !message.value) message.value = T.interested(want);
 });
 
 async function submit() {

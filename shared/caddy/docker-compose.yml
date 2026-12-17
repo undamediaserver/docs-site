@@ -6,8 +6,9 @@
 # then:  docker compose up -d
 services:
   unda:
-    image: ghcr.io/localhostdeveloper/unda:v0.1.50   # newest version: see the release notes
+    image: ghcr.io/undamediaserver/unda:v0.1.51   # newest version: see the release notes
     restart: unless-stopped
+    stop_grace_period: 30s     # time to finish recordings and files before Docker ends it
     ports:
       - "1935:1935"         # RTMP (encoders)
       - "6000:6000/udp"     # SRT (encoders, optional)

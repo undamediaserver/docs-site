@@ -45,7 +45,7 @@ description: "Take channels in over UDP, RTP, SRT and RIST, pick channels from m
 <section class="m-section">
 <div class="m-wrap">
 <div class="m-grid m-grid-2">
-<div class="m-card"><h3>Which package?</h3><p><b>Broadcast</b> (50 live streams, 50 team members) includes UDP, RTP and RIST, multi-channel inputs and bundles. Operators with more channels can ask about <b>Custom</b>.</p><a class="m-more" href="/packages">Compare the packages →</a></div>
+<div class="m-card"><h3>Which package?</h3><p><b>Broadcast</b> (50 live streams, 50 team members) includes UDP, RTP and RIST, multi-channel inputs and bundles. <b>TV Station</b> has the same tools for up to 5. Operators with more channels can ask about <b>Custom</b>.</p><a class="m-more" href="/packages">Compare the packages →</a></div>
 <div class="m-card"><h3>What works with your equipment</h3><p>Our compatibility page separates what is tested, what should work and what is not supported, equipment by equipment.</p><a class="m-more" href="/guide/compatibility">What works with Unda →</a></div>
 </div>
 </div>

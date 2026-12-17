@@ -17,8 +17,9 @@ destinations always get the original.
 
 ## Turning it on
 
-1. The server needs **FFmpeg** (`install.sh --with-ffmpeg`, or
-   `sudo apt install ffmpeg`; the Docker image includes it). For an NVIDIA
+1. The server needs **FFmpeg** (the installer adds it unless given
+   `--no-ffmpeg`, the Docker image includes it, or
+   `sudo apt install ffmpeg`). For an NVIDIA
    card, install the NVIDIA driver so `nvidia-smi` works.
 2. In the dashboard, **Server → Transcoding**: switch it on and pick the
    encoder. Unda lists what this server has (the CPU, each NVIDIA card, Intel
@@ -130,6 +131,11 @@ With an NVIDIA card chosen under **Server → Transcoding**, Unda shares the
 card between adaptive streams and 24/7 channels. Adaptive streams also decode
 and resize their pictures on the card. Each job goes to the card with the most
 room, and when every card is busy the job runs on the CPU instead.
+GeForce cards encode at most 8 pictures at once (NVIDIA's limit) and an
+adaptive stream encodes one per quality, so one 6-quality stream and two
+24/7 channels fill a GeForce; the next job goes to the CPU (Server →
+Transcoding shows "6 of 8 encodings at once"). Professional cards (RTX A,
+Quadro, data-centre cards) have no such limit.
 
 TV outputs and bundle channels always encode on the CPU. TV equipment needs a
 bitrate that never goes above the one set, and in our tests NVIDIA's encoder
@@ -186,10 +192,12 @@ they used.
   sudo systemctl daemon-reload && sudo systemctl restart unda
   ```
 
-- **Unda runs in Docker.** Only an Intel card can be given to the container
-  (`devices: [/dev/dri]` in `docker-compose.yml`): Unda's image has no AMD
-  driver and no NVIDIA encoder. For an AMD or NVIDIA card, install Unda
-  without Docker. On a server whose web server already holds ports 80 and
+- **Unda runs in Docker.** An Intel card is given to the container with
+  `devices: [/dev/dri]` in `docker-compose.yml`. An NVIDIA card needs NVIDIA's
+  container toolkit: the installer sets it up when `nvidia-smi` works (also on
+  Windows under WSL), so run the install command again after installing the
+  driver ([Install](/guide/install), "An NVIDIA card in Docker"). Unda's image
+  has no AMD driver: for an AMD card, install Unda without Docker. On a server whose web server already holds ports 80 and
   443 (nginx, Caddy, Apache), use the installer's `--behind-proxy`
   ([Install](/guide/install)).
 - **NVIDIA's test says "No devices were found".** The driver is loaded, but

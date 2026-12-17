@@ -12,7 +12,7 @@ WebRTC ramène le délai entre la caméra et le spectateur à environ une second
 
 Un flux publié en WebRTC est un flux Unda ordinaire : HLS, RTMP, SRT, enregistrement, rediffusion et sorties TV fonctionnent tous dessus. Un flux publié en RTMP ou en SRT peut être regardé en WebRTC.
 
-WebRTC demande l'outil WebRTC dans la licence (Professional et Broadcast) et HTTPS : les clés de diffusion et les liens de lecture sont refusés en HTTP simple.
+WebRTC demande l'outil WebRTC dans la licence (Professional, TV Station et Broadcast) et HTTPS : les clés de diffusion et les liens de lecture sont refusés en HTTP simple.
 
 ## L'activer {#turning-it-on}
 

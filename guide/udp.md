@@ -19,9 +19,14 @@ internet, use [SRT](/guide/srt).
 
 Add an input on the dashboard's **Broadcast** page (_UDP inputs_) or in the
 configuration file. Each input publishes as a stream with the name you give it,
-and is immediately available on every output. A UDP input takes H.264 video
-with AAC audio; for other formats, and for the settings a broadcast encoder
-needs, see [Broadcast encoders (IP output)](/guide/broadcast-encoders).
+and is immediately available on every output. A UDP input takes H.264 video.
+AAC sound is carried as it is; MP2, AC-3, E-AC-3 or AAC in LATM packing is
+converted to AAC as it arrives, and the stream page's Input card says so.
+MPEG-2 or HEVC (H.265) video is converted to H.264 once the staff switch on
+**Convert pictures to H.264** on the stream page's **Sound & picture** tab
+(interlaced pictures are deinterlaced); with it off, viewers get the sound
+alone and an alert says why. For the settings a broadcast encoder needs, see
+[Broadcast encoders (IP output)](/guide/broadcast-encoders).
 
 ```yaml
 udp:

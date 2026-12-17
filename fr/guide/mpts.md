@@ -44,7 +44,7 @@ La ligne de l'entrée sur la page Broadcast indique si la liaison SRT est établ
 
 **Dans le tableau de bord :** Broadcast → **MPTS inputs** → **New input**. Donnez-lui un nom et l'adresse sur laquelle il arrive. Dès que des paquets arrivent, chaque chaîne du bouquet est listée avec son nom, ses pistes et son débit : cliquez sur **Publish** sur celles que vous voulez, choisissez le nom du flux et la piste audio, et elles passent en direct. **Stop** retire une chaîne de l'antenne et garde vos choix. Les entrées créées là sont conservées quand le serveur redémarre. Quand le fournisseur ajoute une chaîne plus tard, elle est listée (ou, avec le bon réglage, ajoutée ou publiée d'elle-même).
 
-**Edit**, sur une entrée, change d'où elle reçoit, son interface, ses émetteurs autorisés et ce qui arrive aux nouvelles chaînes ; les chaînes qu'elle publie restent telles quelles. Laissez l'adresse vide pour garder celle qui est en place (y compris une phrase secrète qu'elle contient). L'enregistrement fait recevoir l'entrée à nouveau : ses chaînes repartent donc avec les paquets suivants (quelques secondes hors antenne ; Unda demande d'abord pendant qu'elle reçoit). Si la nouvelle adresse ne peut pas s'ouvrir (le port est pris), l'entrée continue avec l'ancienne et dit pourquoi. Les entrées du fichier de configuration se modifient là.
+**Edit**, sur une entrée, change d'où elle reçoit, son interface, ses émetteurs autorisés et ce qui arrive aux nouvelles chaînes ; les chaînes qu'elle publie restent telles quelles. Une adresse SRT ou RIST s'ouvre telle quelle, sa phrase secrète ou son secret affiché `***` : laissez `***` tel quel pour garder celui qui est enregistré (gardé tant que l'adresse reste la même, ou tant qu'Unda attend l'émetteur sur un autre port). Une adresse UDP ou RTP laissée vide garde celle qui est en place. L'enregistrement fait recevoir l'entrée à nouveau : ses chaînes repartent donc avec les paquets suivants (quelques secondes hors antenne ; Unda demande d'abord pendant qu'elle reçoit). Si la nouvelle adresse ne peut pas s'ouvrir (le port est pris), l'entrée continue avec l'ancienne et dit pourquoi. Les entrées du fichier de configuration se modifient là.
 
 **Vous ne savez pas ce que porte le bouquet ?** Réglez d'abord `discover_only: true` : Unda liste chaque chaîne avec son nom, son fournisseur et ses pistes (codec et langue) sans rien mettre en ligne. Les opérateurs peuvent voir la liste par l'API (`GET /api/v1/mpts/inputs/sat-bundle/programs`).
 
@@ -71,7 +71,7 @@ Dans le tableau de bord : **Broadcast → MPTS outputs → New bundle** (opéra
 **Edit** modifie un bouquet en marche sans le recréer :
 
 - **Sur la ligne d'une chaîne :** son flux, son nom, sa part, la façon dont elle est transportée (telle quelle, ou convertie), ses PID et ses repères publicitaires. Seule cette chaîne redémarre (quelques secondes hors antenne) ; les autres continuent, et ses paquets poursuivent les compteurs que suivent les récepteurs : la modification n'apparaît donc pas comme des erreurs de transport. Si les nouveaux réglages ne tiennent pas (plus que le total du bouquet, un PID déjà utilisé), elle continue avec les anciens et dit pourquoi. Le numéro de chaîne reste le même.
-- **Sur le bouquet :** sa destination, le nom du fournisseur, le débit (constant ou variable, et le total) et ce que montre une chaîne hors ligne. Laissez la destination vide pour la garder, phrase secrète comprise. Le bouquet est reconstruit avec ses chaînes, ses PID, son guide et ses tables de réseau : chaque chaîne est donc hors antenne quelques secondes ; si les nouveaux réglages ne peuvent pas démarrer, il continue avec les anciens. Le guide et les tables de réseau ont leurs propres commandes et changent sans redémarrage.
+- **Sur le bouquet :** sa destination, le nom du fournisseur, le débit (constant ou variable, et le total) et ce que montre une chaîne hors ligne. La destination s'ouvre telle quelle, sa phrase secrète ou son secret affiché `***` : laissez `***` tel quel pour garder celui qui est enregistré (gardé tant que l'adresse reste la même, ou tant que seul change le port sur lequel le récepteur appelle). Le bouquet est reconstruit avec ses chaînes, ses PID, son guide et ses tables de réseau : chaque chaîne est donc hors antenne quelques secondes ; si les nouveaux réglages ne peuvent pas démarrer, il continue avec les anciens. Le guide et les tables de réseau ont leurs propres commandes et changent sans redémarrage.
 
 Les bouquets du fichier de configuration se modifient là.
 
@@ -165,6 +165,12 @@ mpts_outputs:
     country: FRA
     # network_tables: false     # laisser la NIT et la TDT/TOT à un autre matériel
 ```
+
+### Identifiants de flux de transport et de réseau {#transport-stream-and-network-ids}
+
+Un bouquet envoie l'identifiant de flux de transport 1 et l'identifiant de réseau d'origine 1, sauf si vous en réglez d'autres. Laissez-les ainsi, sauf si le téléport ou le multiplex qui prend le bouquet vous donne les siens. Certains font passer votre guide des programmes tel quel : les récepteurs n'associent alors le guide à une chaîne que s'il porte l'identifiant de service final (le numéro de la chaîne), l'identifiant de flux de transport et l'identifiant de réseau d'origine.
+
+Réglez-les sous **Transport stream and network IDs** quand vous créez un bouquet, ou avec **Edit** sur un bouquet qui envoie déjà (il redémarre : chaque chaîne est hors antenne quelques secondes). L'identifiant de réseau d'origine est aussi l'identifiant de réseau dans la NIT du bouquet. Dans le fichier de configuration : `transport_stream_id` et `network_id` sur le bouquet.
 
 Chaque chaîne est annoncée avec le type qu'appelle son image : H.264 SD ou HD, HEVC ou MPEG-2 pour les chaînes converties, et H.264 SD ou HD pour les chaînes envoyées telles quelles (lu dans le flux lui-même). Les récepteurs s'en servent pour étiqueter la chaîne et choisir leur décodeur.
 

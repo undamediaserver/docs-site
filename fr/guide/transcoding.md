@@ -11,7 +11,7 @@ Il est **désactivé par défaut**, parce qu'il coûte réellement du processeur
 
 ## L'activer {#turning-it-on}
 
-1. Le serveur a besoin de **FFmpeg** (`install.sh --with-ffmpeg`, ou `sudo apt install ffmpeg` ; l'image Docker l'inclut). Pour une carte NVIDIA, installez le pilote NVIDIA de façon que `nvidia-smi` fonctionne.
+1. Le serveur a besoin de **FFmpeg** (le script d'installation l'ajoute, sauf avec `--no-ffmpeg` ; l'image Docker l'inclut ; sinon `sudo apt install ffmpeg`). Pour une carte NVIDIA, installez le pilote NVIDIA de façon que `nvidia-smi` fonctionne.
 2. Dans le tableau de bord, **Server → Transcoding** : activez-le et choisissez l'encodeur. Unda liste ce que possède ce serveur (le processeur, chaque carte NVIDIA, Intel Quick Sync, les périphériques VAAPI, Apple VideoToolbox) et teste chacun ; un encodeur qui échoue à son test dit pourquoi et ne peut pas être choisi. **Save** teste à nouveau votre choix avant de l'appliquer.
 3. Dans l'onglet **Output** d'un flux, sous **Adaptive bitrate**, activez-le pour ce flux. Il démarre aussitôt et reste actif quand l'encodeur se reconnecte et quand le serveur redémarre. Les clients peuvent aussi l'activer pour leurs propres chaînes ; l'interrupteur fonctionne pendant que le flux est hors ligne, et démarre alors avec sa prochaine diffusion.
 
@@ -78,7 +78,7 @@ Unda fait un encodage de test avec votre carte NVIDIA, Intel ou AMD (VAAPI) avan
 
 ### Cartes graphiques {#graphics-cards}
 
-Avec une carte NVIDIA choisie dans **Server → Transcoding**, Unda partage la carte entre les flux adaptatifs et les chaînes 24h/24. Les flux adaptatifs décodent et redimensionnent aussi leurs images sur la carte. Chaque tâche va à la carte qui a le plus de place, et quand toutes les cartes sont occupées, la tâche tourne sur le processeur à la place.
+Avec une carte NVIDIA choisie dans **Server → Transcoding**, Unda partage la carte entre les flux adaptatifs et les chaînes 24h/24. Les flux adaptatifs décodent et redimensionnent aussi leurs images sur la carte. Chaque tâche va à la carte qui a le plus de place, et quand toutes les cartes sont occupées, la tâche tourne sur le processeur à la place. Les cartes GeForce encodent au plus 8 images à la fois (la limite de NVIDIA) et un flux adaptatif en encode une par qualité : un flux à 6 qualités et deux chaînes 24h/24 remplissent une GeForce, et la tâche suivante va au processeur (Server → Transcoding affiche « 6 of 8 encodings at once »). Les cartes professionnelles (RTX A, Quadro, cartes de centre de données) n'ont pas cette limite.
 
 Les sorties TV et les chaînes de bouquet encodent toujours sur le processeur. Le matériel TV a besoin d'un débit qui ne dépasse jamais celui qui est réglé, et dans nos tests l'encodeur de NVIDIA le dépassait dans les scènes chargées : les images arrivaient alors trop tard à la télévision pour être affichées. L'encodeur du processeur tient le débit exactement.
 
@@ -114,7 +114,7 @@ Une tâche déplacée reste en place 10 minutes : rien ne fait d'allers-retours
   sudo systemctl daemon-reload && sudo systemctl restart unda
   ```
 
-- **Unda tourne dans Docker.** Seule une carte Intel peut être confiée au conteneur (`devices: [/dev/dri]` dans `docker-compose.yml`) : l'image d'Unda n'a ni pilote AMD ni encodeur NVIDIA. Pour une carte AMD ou NVIDIA, installez Unda sans Docker. Sur un serveur dont le serveur web occupe déjà les ports 80 et 443 (nginx, Caddy, Apache), utilisez l'option `--behind-proxy` du script d'installation ([Installer](/fr/guide/install)).
+- **Unda tourne dans Docker.** Une carte Intel est confiée au conteneur avec `devices: [/dev/dri]` dans `docker-compose.yml`. Une carte NVIDIA demande le kit conteneur de NVIDIA : le script d'installation le prépare quand `nvidia-smi` fonctionne (aussi sous Windows avec WSL) ; relancez donc la commande d'installation après avoir installé le pilote ([Installer](/fr/guide/install), « Une carte NVIDIA dans Docker »). L'image d'Unda n'a pas de pilote AMD : pour une carte AMD, installez Unda sans Docker. Sur un serveur dont le serveur web occupe déjà les ports 80 et 443 (nginx, Caddy, Apache), utilisez l'option `--behind-proxy` du script d'installation ([Installer](/fr/guide/install)).
 - **Le test de NVIDIA dit « No devices were found ».** Le pilote est chargé, mais il n'arrive pas à démarrer la carte. Lancez d'abord vous-même `nvidia-smi -L` : s'il dit la même chose, la cause est la machine, pas Unda, et rien sur la machine ne peut utiliser la carte. `sudo dmesg | grep NVRM` affiche alors `RmInitAdapter failed`. Ce qu'il faut essayer, dans cet ordre :
   1. **Une autre version du pilote.** `ubuntu-drivers list` montre les versions qu'Ubuntu propose pour la carte. Installez-en une autre fermée, par exemple `sudo apt install nvidia-driver-580`, puis redémarrez la machine. Les cartes plus anciennes (GeForce 10 et Quadro série P, 2016-2017) peuvent échouer avec une version et démarrer avec une autre. Installer la version précédente permet de revenir en arrière.
   2. **Le pilote fermé, pas `-open`.** Les pilotes ouverts de NVIDIA (`nvidia-driver-XXX-open`) ne font tourner que les cartes à partir de 2018 (Turing).

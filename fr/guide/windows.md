@@ -20,7 +20,7 @@ Les deux font tourner Linux dans une petite machine virtuelle à l'intérieur de
 | Les autres machines joignent Unda à l'adresse du PC | Oui | Oui (réseau en miroir) | Oui, sur les ports que vous publiez |
 | Multicast en entrée et en sortie (UDP/RTP depuis des encodeurs, des IRD, des décodeurs) | Oui | En sortie : oui, en service (une sortie TV vers la passerelle SRT d'une chaîne). En entrée : devrait fonctionner, par le même réseau en miroir | En sortie avec l'[assistant unda-mcast](#multicast-out-the-unda-mcast-helper) ; pas en entrée |
 | Le tableau de bord voit la vraie adresse de chaque spectateur | Oui | Oui | Non : chaque spectateur apparaît avec l'adresse de Docker lui-même, donc les limites par adresse et la page Sessions ne distinguent pas les spectateurs |
-| Encode sur une carte graphique | Oui (NVIDIA ; Intel devrait fonctionner) | Non : le processeur | Non : le processeur |
+| Encode sur une carte graphique | Oui (NVIDIA ; Intel devrait fonctionner) | Oui, une carte NVIDIA, une fois choisie dans Serveur → Transcodage (Unda ne la prend jamais d’elle-même : sur un PC qui fait tourner vMix, laissez la carte à vMix) | Non : le processeur |
 | Coût | Gratuit | Gratuit (fait partie de Windows) | L'offre payante de Docker pour les plus grandes entreprises |
 
 **Notre conseil :**

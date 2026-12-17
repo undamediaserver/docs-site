@@ -14,7 +14,7 @@ description: "Gardez une chaîne à l'antenne quand l'encodeur ou Internet tombe
 <a class="m-btn m-btn-primary" href="/fr/contact">Demander un prix</a>
 <a class="m-btn m-btn-ghost" href="/fr/guide/channel-inputs">Lire le guide</a>
 </div>
-<div class="m-included">Inclus dans <a href="/fr/packages">Professional</a><a href="/fr/packages">Broadcast</a></div>
+<div class="m-included">Inclus dans <a href="/fr/packages">Professional</a><a href="/fr/packages">TV Station</a><a href="/fr/packages">Broadcast</a></div>
 </div>
 </section>
 <section class="m-section">

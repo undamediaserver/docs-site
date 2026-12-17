@@ -22,7 +22,7 @@ For example, a station whose programmes are pulled from its own HLS link can
 put **Pull stream** first, **Live stream** second for a studio encoder, and a
 **Playlist** of station idents third for when both are down.
 
-Channel inputs are in the Professional and Broadcast packages (see
+Channel inputs are in the Professional, TV Station and Broadcast packages (see
 [Licence](#licence) below).
 
 ## Switch them on
@@ -208,9 +208,9 @@ limited to 16 channels, and changing its settings restarts the stream.
 
 | Option | Included in |
 | --- | --- |
-| Live stream (with its backup encoder) | Professional, Broadcast |
-| Pull stream | Professional, Broadcast (licence feature `pull`) |
-| Playlist or looped video, seamless switching | Professional, Broadcast (24/7 channels, licence feature `playout`) |
+| Live stream (with its backup encoder) | Professional, TV Station, Broadcast |
+| Pull stream | Professional, TV Station, Broadcast (licence feature `pull`) |
+| Playlist or looped video, seamless switching | Professional, TV Station, Broadcast (24/7 channels, licence feature `playout`) |
 
 On a Starter server the **Input** tab shows the live stream only, with
 **Pull stream** and **Playlist or looped video** greyed and the note **Not

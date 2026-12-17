@@ -9,11 +9,12 @@ La plupart des sources poussent leur flux vers Unda : un encodeur publie en RTM
 
 - **des chaînes de télévision qui n'existent que sous forme de lien HLS** ou de flux MPEG-TS en HTTP (un fournisseur IPTV, le CDN d'un partenaire, un autre serveur) ;
 - **un autre serveur RTMP** dont vous voulez relayer le flux ;
-- **des caméras IP** qui ne proposent que le RTSP.
+- **des caméras IP** qui ne proposent que le RTSP ;
+- **des sources NDI®** sur votre réseau (vMix, OBS, caméras NDI) : voir [Sources NDI](/fr/guide/ndi). NDI® est une marque déposée de Vizrt NDI AB ([ndi.video](https://ndi.video/)).
 
 Le flux est ensuite comme n'importe quel autre : regardez-le sur la page de lecture, rediffusez-le, enregistrez-le, mettez-le dans un [bouquet multi-chaînes](/fr/guide/mpts) ou une [sortie TV](/fr/guide/udp), ou utilisez-le comme entrée supplémentaire d'une chaîne ([Entrées de chaîne](/fr/guide/channel-inputs)).
 
-Les entrées récupérées sont dans les offres **Professional** et **Broadcast** (outil de licence `pull`). Elles demandent **FFmpeg** sur le serveur (`install.sh --with-ffmpeg` ; l'image Docker l'a). Seuls les opérateurs, administrateurs et propriétaires peuvent les ajouter ici. Le propriétaire d'une chaîne peut aussi donner à sa propre chaîne un flux récupéré, depuis des liens HLS et HTTP publics seulement, comme l'une de ses [entrées](/fr/guide/channel-inputs).
+Les entrées récupérées sont dans les offres **Professional**, **TV Station** et **Broadcast** (outil de licence `pull`). Elles demandent **FFmpeg** sur le serveur (le script d'installation l'ajoute, sauf avec `--no-ffmpeg` ; l'image Docker l'a). Seuls les opérateurs, administrateurs et propriétaires peuvent les ajouter ici. Le propriétaire d'une chaîne peut aussi donner à sa propre chaîne un flux récupéré, depuis des liens HLS et HTTP publics seulement, comme l'une de ses [entrées](/fr/guide/channel-inputs).
 
 ## En ajouter une {#add-one}
 
@@ -25,6 +26,7 @@ Dans le tableau de bord, ouvrez **Broadcast → Pull inputs**, donnez un nom au 
 | MPEG-TS ou FLV en HTTP | `http://iptv.example.com:8080/live/user/pass/123.ts` |
 | RTMP | `rtmp://other-server.example.com/live/stream` (`rtmps://` aussi) |
 | Caméra RTSP | `rtsp://user:password@192.168.1.64:554/Streaming/Channels/101` (`rtsps://` aussi) |
+| Source NDI | `ndi://STUDIO-PC (vMix - Output 1)` : choisissez-la avec **Find NDI sources** ([Sources NDI](/fr/guide/ndi)) |
 
 Le flux passe en direct dès que la source répond, en général en quelques secondes. Sa ligne affiche l'état, le débit, la taille de l'image et, si la source échoue, pourquoi, en termes simples (avec le message de FFmpeg lui-même sous **Technical detail**).
 

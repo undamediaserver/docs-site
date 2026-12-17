@@ -35,7 +35,7 @@ Après la 1.0, une branche stable recevra seulement des corrections, pendant une
 
 ## Assistance {#support}
 
-Par e-mail à [support@undamedia.com](mailto:support@undamedia.com), du lundi au vendredi, de 9 h à 19 h GMT. Avec les offres Broadcast et sur mesure, un problème grave qui demande une intervention immédiate, comme une chaîne hors antenne, est pris en charge jusqu'à 22 h GMT ces jours-là. Voir les [Offres](/fr/packages).
+Par e-mail à [support@undamedia.com](mailto:support@undamedia.com), du lundi au vendredi, de 9 h à 19 h GMT. Avec les offres TV Station, Broadcast et sur mesure, un problème grave qui demande une intervention immédiate, comme une chaîne hors antenne, est pris en charge jusqu'à 22 h GMT ces jours-là. Voir les [Offres](/fr/packages).
 
 ## Mettre à jour {#upgrading}
 

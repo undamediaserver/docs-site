@@ -23,7 +23,7 @@ What the relay adds over a plain gateway: it checks what arrives against TR
 101 290 and counts lost packets, raises an alert when the feed stops or a
 destination can't be reached, and keeps each destination up on its own.
 
-Relays need a licence with TV outputs (the Broadcast package) and are for
+Relays need a licence with TV outputs (the TV Station and Broadcast packages) and are for
 operators and above. Each running relay counts as one live stream toward the
 licence's limit, however many channels its feed carries; at the limit a new
 relay is refused with the reason. They are kept when the server restarts.
@@ -63,10 +63,13 @@ In the API: `POST /api/v1/relays` with
 
 ## Changing a relay
 
-**Edit** on a relay opens its settings under it. An address left empty
-keeps the one it has, passphrase included (the page never shows a saved
-passphrase, so there is nothing to type again); type an address to replace
-it, and remove a destination with the bin. Only what you change restarts:
+**Edit** on a relay opens its settings under it, addresses filled in with
+passphrases and secrets shown as `***` (the page never holds a saved
+passphrase). Leave `***` as it is to keep the saved one: it is kept while the
+address stays the same, or while only the port Unda waits on changes; for
+another sender or receiver, type it again. Change an address to replace it,
+and remove a destination with the bin. An HTTP source isn't shown whole (its
+path may be a token): left empty, it stays. Only what you change restarts:
 
 - Destinations you keep stay connected, so a station receiving one of them
   sees no break while you add, replace or remove the others.

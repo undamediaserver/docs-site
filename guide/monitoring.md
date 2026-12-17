@@ -293,7 +293,9 @@ showing its logo or a channel of slides, can switch the frozen-picture alarm
 off: on the channel's **Sound & picture** tab, turn on **A still picture is normal**.
 Black still raises its alarm. A channel showing its slate (backup sources) or
 its filler between programmes (24/7 channels) raises neither: the backup and
-playout alerts already say so. The stream page's **Overview** shows the
+playout alerts already say so. When that slate is black, or a backup
+playlist has nothing to play, the backup alert says the channel is showing
+black and turns critical (red) after 10 seconds. The stream page's **Overview** shows the
 picture as Moving, Not moving or Black.
 
 ```yaml
@@ -344,9 +346,10 @@ anything about an address it sends to, such as an analysis of one of its
 destinations. Lines about other channels are left out, even when they send
 to the same platform.
 
-The server keeps the last 24 hours of lines in memory. After a restart the
-file starts from the restart; older lines are still in the system's own log
-(`journalctl -u unda`, or `docker compose logs unda` in Docker). Operators,
+The server keeps the last 24 hours of lines (at most 16 MB), in its data
+folder as well as in memory, so they are still there after a restart, even
+one forced by switching the machine off. Older lines are in the system's own
+log (`journalctl -u unda`, or `docker compose logs unda` in Docker). Operators,
 admins and owners can download logs; each download is noted in the audit log.
 
 ## Messages to Slack, Discord or your own system

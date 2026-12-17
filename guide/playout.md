@@ -14,6 +14,10 @@ The channel is an ordinary stream. Viewers watch it at `/watch/tv1`, it can be
 restreamed to YouTube, recorded, given adaptive bitrate, or put in a
 multi-channel bundle, exactly like a stream from an encoder.
 
+For ad breaks where the programme shrinks into a box, and for a news crawler
+along the bottom of the picture, see
+[Squeeze-back ads and the crawler](/guide/squeeze-back).
+
 ## Setting up a channel
 
 Everything is done in the dashboard, by operators and above, or by a client
@@ -200,7 +204,7 @@ marks what was on air `paused`.
 
 ### The channel's logo
 
-The **Logo** card on the channel's page puts your logo on the channel's
+The **Logo** card, on the channel's **Graphics** tab, puts your logo on the channel's
 picture, in a corner. Choose a PNG (best with a transparent background) or a
 JPEG of up to 5 MB, pick the corner, the size and the opacity, and click
 **Save logo**. Beside the settings you see the channel's picture as it is
@@ -323,6 +327,7 @@ items:
     in: "00:00:30"           # skip the first 30 seconds
     out: "01:35:00"          # stop here
   - media: series-ep1.mp4    # in the loop
+    no_crawler: true         # the crawler stays off while it plays
   - media: news.mp4
     at: "19:00"              # every day at 19:00
   - media: weather.mp4

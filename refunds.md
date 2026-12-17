@@ -27,7 +27,7 @@ description: Try Unda Media Server free for 30 days before you pay. When LocalCo
 <li><strong>If we break the agreement.</strong> If we seriously break your licence agreement and don't put it right within 30 days of you telling us, you may end the agreement, and we refund the fees you paid for the time after it ends.</li>
 </ul>
 <h2>Ending your plan</h2>
-<p>Your licence runs to the end of the period you paid for, monthly or yearly. Tell us before the next period starts and we won't invoice it. The period that has already started is not refunded. If your agreement sets a minimum term, that term applies.</p>
+<p>Your licence runs to the end of the period you paid for, whether that is three months, a year or two years. Tell us before the next period starts and we won't invoice it. The period that has already started is not refunded. If your agreement sets a minimum term, that term applies.</p>
 <p>If we host your server for you, the same rules apply. When the agreement ends, we give you a copy of your recordings, media files and server data if you ask within 30 days.</p>
 <h2>Your rights under the law</h2>
 <p>If the law where you are gives you more rights than this policy, this policy doesn't take them away.</p>

@@ -48,7 +48,11 @@ Unda tourne sous Linux, sur des processeurs Intel/AMD (x86-64) ou ARM (arm64).
 | Liens HLS et MPEG-TS en HTTP (fournisseurs IPTV, CDN, autres serveurs) | [Entrée récupérée](/fr/guide/pull-inputs) | Testé avec des sources HLS et HTTP, un flux HLS public sur Internet et un autre serveur Unda |
 | Un autre serveur RTMP | [Entrée récupérée](/fr/guide/pull-inputs) | Testé (en récupérant depuis le serveur RTMP de FFmpeg) |
 | ASI ou SDI | — | Non pris en charge ; placez devant une passerelle ASI vers IP ou un encodeur SDI |
-| NDI | — | Non pris en charge |
+| OBS Studio avec le module DistroAV | NDI® ([Sources NDI](/fr/guide/ndi)) | Testé (OBS 32) |
+| vMix, NDI Tools et les autres logiciels NDI | NDI ([Sources NDI](/fr/guide/ndi)) | Devrait fonctionner |
+| Caméras NDI (PTZ et autres), y compris NDI\|HX | NDI ([Sources NDI](/fr/guide/ndi)) | Devrait fonctionner |
+
+NDI® est une marque déposée de Vizrt NDI AB : [ndi.video](https://ndi.video/).
 
 ### Formats vidéo et audio {#video-and-audio-formats}
 
@@ -179,6 +183,6 @@ Le chiffre bas vaut pour un processeur récent, le chiffre haut pour les process
 
 - **Plus de spectateurs :** placez un CDN devant le HLS. Réglez `hls.disable_session_ids: true` pour que le CDN puisse mettre les segments en cache ; le nombre de spectateurs vient alors des statistiques du CDN. Les flux protégés par des liens signés demandent que le CDN vérifie ses propres liens, ou pas de mise en cache ([Avec un CDN](/fr/guide/protect-playback#with-a-cdn)).
 - **Un serveur par installation :** Unda n'a ni grappe de serveurs, ni répartition de charge, ni bascule automatique entre serveurs. Les [entrées de chaîne](/fr/guide/channel-inputs) protègent contre la panne d'un encodeur ou d'une source, pas du serveur.
-- **Pas encore disponible :** NDI, SDI/ASI, et les DRM (Widevine, FairPlay ; les [liens de lecture signés](/fr/guide/protect-playback) sont disponibles).
+- **Pas encore disponible :** SDI/ASI, l'envoi en NDI, et les DRM (Widevine, FairPlay ; les [liens de lecture signés](/fr/guide/protect-playback) sont disponibles).
 
 Si votre équipement est marqué « devrait fonctionner » ou n'est pas listé, dites-nous ce que c'est : nous le testerons avec vous avant que vous passiez en direct.

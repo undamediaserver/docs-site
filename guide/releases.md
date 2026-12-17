@@ -49,7 +49,7 @@ with 1.0, so you can stay on it while new features arrive in later releases.
 ## Support
 
 By email at [support@undamedia.com](mailto:support@undamedia.com), Monday to
-Friday, 9:00 to 19:00 GMT. On Broadcast and custom packages, a serious problem
+Friday, 9:00 to 19:00 GMT. On TV Station, Broadcast and custom packages, a serious problem
 that needs attention at once, such as a channel off air, is handled until
 22:00 GMT on those days. See [Packages](/packages).
 

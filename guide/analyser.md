@@ -17,7 +17,7 @@ Use it to:
   congested network every evening) by leaving it running for hours;
 - give a supplier a report that shows what was wrong and when.
 
-The analyser needs a licence with TV outputs (the Broadcast package) and is
+The analyser needs a licence with TV outputs (the TV Station and Broadcast packages) and is
 for operators and above.
 
 ## Starting an analysis

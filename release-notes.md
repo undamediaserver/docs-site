@@ -19,6 +19,97 @@ mean: [Releases and support](/guide/releases).
      section; its "- " points also show in the dashboard's update notice,
      so upgrade notes are written as paragraphs, not "- " points. -->
 
+## v0.1.51 {#v0-1-51}
+
+*17 December 2026*
+
+The database gains room for the ads' log; nothing already in it changes. To
+upgrade, run `sudo unda upgrade`.
+
+**To get NDI on a server you already have,** run the install command once
+instead: `curl -fsSL https://get.undamedia.com/install.sh | sudo bash -s -- --upgrade`.
+The upgrade command in v0.1.50 doesn't bring the NDI files.
+
+With Docker, the image is now `ghcr.io/undamediaserver/unda:v0.1.51`. The old
+name gets this version too, but change it in your `docker-compose.yml` when
+you upgrade.
+
+### New
+
+- **NDI® sources**: receive NDI from vMix, OBS, cameras and other software on
+  your network, and use it like any other stream: watch it, restream it,
+  record it or send it to TV. Professional, TV Station and Broadcast, on
+  64-bit Intel and AMD servers. [NDI sources](/guide/ndi)
+- **Squeeze-back ads**: during a break the programme shrinks into a box and an
+  advertiser's picture or video fills the rest of the screen, while viewers
+  keep hearing the programme. Start a break by hand or at a point in the
+  playlist. A log of every ad shown is there for
+  your advertisers. Professional, TV Station and Broadcast.
+  [Squeeze-back ads](/guide/squeeze-back)
+- **News crawler**: a line of text that moves along the bottom of the picture,
+  typed in or read from a text file or up to three news feeds, at the speed
+  and size you choose. [The crawler](/guide/squeeze-back)
+
+### Fixed
+
+- Backups now carry the playlists of 24/7 channels, the picture ads and the
+  licence file. Before, a server restored on a new machine had empty
+  playlists.
+- Viewers of a stream whose encoder uses B-frames (most do) now watch about 8
+  seconds behind live, not 15.
+- Channels sent over SRT or UDP with MP2, AC-3, E-AC-3 or LATM sound now have
+  their sound. Before, only the picture came through.
+- Channels sent over SRT or UDP with an HEVC (H.265) or MPEG-2 picture can be
+  converted to H.264, on the channel's Sound & picture tab. Before, viewers
+  got the sound alone and nothing said why.
+- A live encoder on a mobile or long-distance link no longer freezes a
+  Seamless or 24/7 channel's picture for a moment, many times a minute.
+- A Seamless channel takes new inputs, a new order and new switch times
+  without cutting off its restreams, TV outputs and viewers. A new picture
+  size or bitrate still restarts the stream once.
+- Saving a 24/7 channel's playlist no longer freezes the programme on air.
+- A channel showing black is now a critical alert after 10 seconds, with the
+  reason.
+- A TV output or bundle channel stays live when its source sends too fast.
+  Before, it could lose most of its pictures and sound.
+- Low latency viewers of a stream with B-frames now see a smooth picture, and
+  Low latency goes on working when the server's network address changes.
+- When an SRT receiver refuses an output, hangs up or never answers, Unda says
+  why in plain words and what to check.
+- SRT outputs: a mistyped option, or a latency too long for SRT, is refused
+  with the reason when you save the address. A latency over 30 seconds is
+  flagged, because receivers stop about once an hour at such a value.
+- Editing a TV output, bundle, relay or input no longer asks for the whole
+  address and passphrase again.
+- An input whose packets arrive but are dropped now says why, instead of
+  "waiting for packets".
+- TV outputs and bundles take the transport stream ID and network ID a
+  teleport gives you, in the dashboard.
+- A bundle of many channels with long names sends its list of channel names
+  the way DVB requires.
+- A TV output at a variable bitrate no longer shows a false error in its first
+  minute.
+- A viewer whose connection drops is let go within about 20 seconds. Before,
+  one on HTTPS could be counted for about 16 minutes.
+- NVIDIA cards work with Docker on Linux: the installer sets them up. On
+  Windows, Unda uses the card only when you choose it, since vMix or OBS often
+  needs it, and says so when a card is too old.
+- The dashboard says when Ubuntu's security updates need Unda to restart, with
+  a **Restart now** button, or at an hour you choose (Server → Status).
+- The log download still has the last 24 hours after a restart.
+- The installer adds FFmpeg when the server has none.
+- Unda in Docker, installed without a domain, gets one when you run the install
+  command again with `--domain`. Before, the domain was left out without a word.
+  [Adding a domain later](/guide/install#1-install)
+- The normal install command stops when Unda already runs in Docker, instead of
+  making a second, empty Unda beside it. The guide has the steps to move with
+  everything in it.
+  [Moving from Docker](/guide/install#moving-from-docker-to-the-normal-install)
+- Unda stops and restarts about three seconds faster on a server with 24/7
+  channels, so a newer Docker no longer cuts it off while it is stopping.
+- Security: newer libraries close flaws that let anyone who reaches the server
+  use up its processor or memory.
+
 ## v0.1.50 {#v0-1-50}
 
 *23 November 2026*

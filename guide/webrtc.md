@@ -15,7 +15,7 @@ A stream published over WebRTC is an ordinary Unda stream: HLS, RTMP, SRT,
 recording, restreaming and TV outputs all work on it. A stream published over
 RTMP or SRT can be watched over WebRTC.
 
-WebRTC needs the license's WebRTC feature (Professional and Broadcast) and
+WebRTC needs the license's WebRTC feature (Professional, TV Station and Broadcast) and
 HTTPS: stream keys and playback links are refused over plain HTTP.
 
 ## Turning it on
@@ -55,7 +55,8 @@ In OBS 30 or newer, **Settings → Stream**:
 
 The dashboard shows these for each channel: **Channels → Encoder settings →
 WHIP**. In **Output**, set the keyframe interval to 1 or 2 seconds and turn
-B-frames off (WebRTC viewers can't show them in order).
+B-frames off (otherwise Unda makes Low latency viewers a copy without them,
+which costs CPU: see below).
 
 OBS sends Opus audio over WHIP; Unda converts it to AAC for everything else,
 keeping it in step with the picture (measured within 2 ms over several minutes).
@@ -127,14 +128,21 @@ are given only to players that were allowed to play.
 
 ## Good to know
 
-- **B-frames:** WebRTC players show pictures in the order they arrive, so
-  with B-frames some pictures are shown before ones that come earlier (seen
-  in Chrome with x264's default B-frames; in order with B-frames off). The
-  stream's Output tab says when a stream has them, and so does its Overview
-  while the preview plays in Low latency; set B-frames to 0 in the encoder
-  (OBS x264 options `bframes=0`, or NVENC "Max B-frames" 0). The channels
-  Unda encodes itself (24/7 channels, and backup sources in Seamless mode)
-  have none while WebRTC is on.
+- **B-frames:** WebRTC players show pictures in the order they arrive, and
+  an encoder that uses B-frames sends some pictures ahead of when they are
+  shown, so the picture judders. When a stream has them, Unda plays its Low
+  latency viewers a copy made without B-frames, picture and sound together:
+  one copy per stream, shared by its Low latency viewers, running only
+  while someone watches. Measured: no B-frames reach the viewer, sound
+  arrives with its picture, and the delay grows by about 0.15 s. It costs a
+  quarter to half a CPU core at 720p, up to one at 1080p (busy pictures
+  cost more). It needs FFmpeg with libx264 on the server and is not started
+  while the CPU is over 85 %, or for more than 8 streams at once; those
+  viewers get the stream as sent. To save the CPU, set B-frames to 0 in
+  the encoder (OBS x264 options `bframes=0`, or NVENC "Max B-frames" 0).
+  The stream's Output tab says when a stream has them. The channels Unda
+  encodes itself (24/7 channels, and backup sources in Seamless mode) have
+  none while WebRTC is on.
 - **Joining:** a new viewer starts at the live picture at once, not at the
   last keyframe.
 - **Limits:** `webrtc.max_viewers` (500), `max_publishers` (64) and

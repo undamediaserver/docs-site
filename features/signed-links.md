@@ -14,7 +14,7 @@ description: "Protect paid, private and members-only streams with signed links t
 <a class="m-btn m-btn-primary" href="/contact">Ask for a price</a>
 <a class="m-btn m-btn-ghost" href="/guide/protect-playback">Read the guide</a>
 </div>
-<div class="m-included">Included in <a href="/packages">Starter</a><a href="/packages">Professional</a><a href="/packages">Broadcast</a></div>
+<div class="m-included">Included in <a href="/packages">Starter</a><a href="/packages">Professional</a><a href="/packages">TV Station</a><a href="/packages">Broadcast</a></div>
 </div>
 </section>
 <section class="m-section">

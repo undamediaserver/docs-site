@@ -45,7 +45,9 @@ same box under its row, filled in, and **Remove** asks under the row before it
 removes anything. For an RTMP destination the server link is shown and the key
 isn't: leave the key empty to keep it, or type the new one (a destination
 whose key was refused shows **Change key** under its row, with the reason).
-For other addresses, leave the link empty to keep the saved one. Saving a
+Other addresses open as they are, with a passphrase or streamid shown as
+`***`: leave `***` as it is to keep the saved one (it is kept only while the
+address stays the same; for another receiver, type it again). Saving a
 destination that is sending reconnects it (the button says **Save and
 reconnect**), so its receiving side loses the stream for a few seconds; a
 switched-off one stays off. A TV output's row opens its page: click the row or
@@ -251,7 +253,11 @@ The stream is re-encoded to what TV equipment expects:
 - **Transport stream:** a constant bitrate (the total you set, padded with
   null packets; or variable, above), with your channel name and provider in the service
   information (SDT), the service type receivers expect (SD or HD H.264,
-  HEVC), and the service ID and PIDs your multiplexer expects.
+  HEVC), and the service ID and PIDs your multiplexer expects. A teleport
+  or multiplex may also give you a transport stream ID and original network
+  ID: set them under **Transport stream and network IDs** (empty = 1;
+  `transport_stream_id` and `original_network_id` in the configuration
+  file's `broadcast:` block).
 - **Network and time tables:** the NIT (network name and the channel) and the
   TDT/TOT (UTC and, with a time zone and country, the local time), as a
   [bundle](/guide/mpts#network-and-time-tables) sends them. They are on by
@@ -294,7 +300,11 @@ Send it with `udp://` (unicast or multicast), `rtp://` (with
 [SMPTE 2022-1 FEC](#error-correction-for-rtp-smpte-2022-1) if the equipment
 expects it) or `srt://` (over the internet, encrypted; `srt://:port` when the
 station's receiver connects to you, see [below](#letting-the-receiver-connect-srt-listener)). Ask the multiplexer operator for the bitrate reserved for
-your service, and enter it as the constant total bitrate. Each broadcast
+your service, and enter it as the constant total bitrate. An SRT address's
+`latency=` is in milliseconds: `latency=2000` is 2 seconds. Keep it under 30
+seconds (receivers stop about once an hour above that); Unda refuses more than
+SRT can carry (65535). An address copied from FFmpeg gives it in
+microseconds (`latency=2000000`), so divide it by 1000. Each broadcast
 destination runs its own encoder: plan for about a third of a CPU core for SD
 H.264, about one core for HD H.264 and about two for HEVC. 1080p50 takes
 about one and a half times as much (measured: 1.6 times 1080i25 in H.264, and
@@ -409,6 +419,11 @@ cues. Choose how long the break lasts and press **Start ad break**:
    sends a cue to come back.
 3. **End now** brings the programme back 2 seconds later. Pressed before the
    break has begun, it withdraws the break.
+
+The inserter's adverts reach only the viewers behind it. On a 24/7 channel
+or a live channel in Seamless mode, the card can also show squeeze-back ads
+on the channel's own picture for the break, for the web player, apps and
+restreams: see [Squeeze-back ads](/guide/squeeze-back#with-an-ad-break-for-an-ad-inserter-scte-35).
 
 Each output places its cues in its own picture timeline, so a re-encoded output
 is as exact as one sent as it is. Between breaks a short keep-alive cue goes out

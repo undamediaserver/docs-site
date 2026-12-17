@@ -6,8 +6,8 @@
 //
 // Files under api/ whose names start with "_" are not turned into functions.
 
-export const VERSION = "1.2";
-export const DATE = "November 2026";
+export const VERSION = "1.3";
+export const DATE = "December 2026";
 export const EMAIL = "support@undamedia.com";
 // The party to the agreement must be a legal person: UndaMedia is a brand of
 // LocalCode Technology, not a registered company or business name.
@@ -35,6 +35,7 @@ export const PAPER =
 export const PACKAGES = [
   { value: "Starter", desc: "5 live streams at the same time, 5 team members" },
   { value: "Professional", desc: "15 live streams at the same time, 15 team members" },
+  { value: "TV Station", desc: "5 live streams at the same time, 5 team members, with the TV tools" },
   { value: "Broadcast", desc: "50 live streams at the same time, 50 team members" },
   { value: "Custom", desc: "the limits and tools below" },
 ];
@@ -146,7 +147,9 @@ export const TERMS = [
     ["1.3", "Your licence file sets your package’s limits: how many streams can be live at the same time, how many team members can sign in besides owners, which tools are switched on, and the end date. The licence puts no limit on viewers."],
     ["1.4", "The licence covers one installation of Unda (one running server), unless Part A says otherwise. Without a licence file, Unda runs in its free evaluation mode, which you may use for testing for 30 days from the first time it runs without a licence; after that it starts no new streams until a licence is installed."],
     ["1.5", "You may not: (a) copy, modify, translate or build other works on Unda, beyond installing and running it; (b) sell, rent, lend or sublicense Unda, or share your licence file with another organisation; (c) reverse engineer, decompile or disassemble Unda, except where the law allows it despite this term; (d) remove or get around Unda’s licence checks or our copyright notices."],
-    ["1.6", "You own your content and your data. Unda includes open-source components that stay under their own licences, which this agreement does not change. FFmpeg is not part of Unda; it is installed separately under its own licence."],
+    ["1.6", "You own your content and your data. Unda includes open-source components that stay under their own licences, which this agreement does not change. FFmpeg is not part of Unda; it comes from your system’s own packages, under its own licence."],
+    ["1.7", "Unda’s NDI® support uses NDI’s own library, which belongs to Vizrt NDI AB (“NDI”) and is not part of Unda: Copyright © 2023-2026 Vizrt NDI AB, all rights reserved. NDI® is a registered trademark of Vizrt NDI AB (ndi.video). We supply that library with Unda under NDI’s licence, which requires that you do not: (a) modify NDI’s library or any NDI product; (b) reverse engineer, decompile, disassemble or recompile them, or the protocols they use over a network or inside a computer, or try to; (c) get around their technical limits; (d) remove, hide or change their copyright notices or labels. You must also comply with the export control and sanctions laws that apply to them, including those of the United States."],
+    ["1.8", "NDI and its licensors give no promise of any kind about NDI’s library and, as far as the law allows, are not liable for any damage, direct, indirect, incidental or consequential, arising from its use with Unda. If you use Unda to build software of your own that uses NDI, that software must follow NDI’s SDK licence (ndi.link/ndisdk_license), including keeping full, current compatibility with NDI, and its own licence must carry the terms of sections 1.7 and 1.8."],
   ]],
   ["2", "Term, renewal and the end of a licence", [
     ["2.1", "This agreement starts when both of us have signed it. Your licence runs from the start date in Part A for the licence term in Part A."],
@@ -172,6 +175,7 @@ export const TERMS = [
     ["5.2", "Our account is the server’s owner. We invite your administrators, and you manage your team, channels and streams from the dashboard."],
     ["5.3", "We access your data only to run, maintain and support the server. We don’t use it for anything else or share it, except where the law requires."],
     ["5.4", "When this agreement ends, if you ask within 30 days, we will give you a copy of your recordings, media files and server data, and then delete them. After those 30 days we may delete them."],
+    ["5.5", "Managed hosting does not include NDI support unless Part A says so: NDI’s free licence does not cover hosted servers on which you can’t change the operating system or install your own software."],
   ]],
   ["6", "Your content and your responsibilities", [
     ["6.1", "You decide what is streamed, recorded and distributed with Unda, and you are responsible for it. You must hold the rights to your content and any broadcasting licence or permit it needs, for example from your country’s broadcasting regulator."],
@@ -181,7 +185,7 @@ export const TERMS = [
     ["6.5", "Keep your licence file, stream keys, API keys and passwords confidential."],
   ]],
   ["7", "Privacy", [
-    ["7.1", "If you run Unda yourself, your streams, recordings, viewers and accounts stay on your server and never pass through us. The licence is checked on your server: there is no activation call and no usage reporting. Twice a day Unda asks GitHub, where our releases are published, whether a newer version exists; you can switch this off."],
+    ["7.1", "If you run Unda yourself, your streams, recordings, viewers and accounts stay on your server and never pass through us. The licence is checked on your server: there is no activation call and no usage reporting. Twice a day Unda asks our download site (get.undamedia.com), where our releases are published, whether a newer version exists; you can switch this off."],
     ["7.2", "Our privacy policy at undamedia.com/privacy explains what we keep about you as a customer and how to ask us to change or delete it."],
   ]],
   ["8", "Confidentiality", [
@@ -198,7 +202,7 @@ export const TERMS = [
     ["10.1", "Either of us may end this agreement by written notice if the other seriously breaks it and does not put it right within 30 days of being told, or if the other becomes insolvent, goes into liquidation or stops trading."],
     ["10.2", "We may end it at once by written notice if you break section 1.5."],
     ["10.3", "If you end it under section 10.1 because of our breach, we refund the fees you paid for the time after it ends."],
-    ["10.4", "When this agreement ends, your licence ends as section 2.3 describes, and you may then use Unda only in its evaluation mode. Fees already owed stay due. Sections 1.5, 1.6, 3, 5.4, 6, 8, 9 and 11 continue to apply."],
+    ["10.4", "When this agreement ends, your licence ends as section 2.3 describes, and you may then use Unda only in its evaluation mode. Fees already owed stay due. Sections 1.5 to 1.8, 3, 5.4, 6, 8, 9 and 11 continue to apply."],
   ]],
   ["11", "General", [
     ["11.1", "Parts A, B and C are the whole agreement between us about Unda and replace earlier discussions about it. Our quote applies only where Part A refers to it. If they differ, Part A comes first, then Part B, then the quote."],

@@ -17,7 +17,7 @@ La première entrée de votre ordre qui a des images est à l'antenne. Quand ell
 
 Par exemple, une chaîne dont les programmes sont récupérés depuis son propre lien HLS peut mettre **Pull stream** en premier, **Live stream** en deuxième pour un encodeur de studio, et une **Playlist** d'habillages de la chaîne en troisième pour quand les deux sont en panne.
 
-Les entrées de chaîne sont dans les offres Professional et Broadcast (voir [Licence](#licence) plus bas).
+Les entrées de chaîne sont dans les offres Professional, TV Station et Broadcast (voir [Licence](#licence) plus bas).
 
 ## Les activer {#switch-them-on}
 
@@ -136,9 +136,9 @@ Un serveur à 4 cœurs peut gérer 2 ou 3 chaînes sans coupure. L'image est ré
 
 | Option | Comprise dans |
 | --- | --- |
-| Direct (avec son encodeur de secours) | Professional, Broadcast |
-| Flux récupéré | Professional, Broadcast (outil de licence `pull`) |
-| Playlist ou vidéo en boucle, bascule sans coupure | Professional, Broadcast (chaînes 24h/24, outil de licence `playout`) |
+| Direct (avec son encodeur de secours) | Professional, TV Station, Broadcast |
+| Flux récupéré | Professional, TV Station, Broadcast (outil de licence `pull`) |
+| Playlist ou vidéo en boucle, bascule sans coupure | Professional, TV Station, Broadcast (chaînes 24h/24, outil de licence `playout`) |
 
 Sur un serveur Starter, l'onglet **Input** n'affiche que le direct, avec **Pull stream** et **Playlist or looped video** grisés et la mention **Not included in your licence**.
 

@@ -51,7 +51,7 @@ description: "Run an internet TV channel from a server you run: programmes all d
 <section class="m-section">
 <div class="m-wrap">
 <div class="m-grid m-grid-2">
-<div class="m-card"><h3>Which package?</h3><p>A channel with live shows and adaptive quality fits <b>Professional</b> (15 live streams, 15 team members). To send the channel to cable or IPTV partners over UDP, RTP or in a multi-channel bundle, choose <b>Broadcast</b>.</p><a class="m-more" href="/packages">Compare the packages →</a></div>
+<div class="m-card"><h3>Which package?</h3><p>A channel with live shows and adaptive quality fits <b>Professional</b> (15 live streams, 15 team members). To send a channel or two to satellite, cable or IPTV partners as well, choose <b>TV Station</b>; for many channels, <b>Broadcast</b>.</p><a class="m-more" href="/packages">Compare the packages →</a></div>
 <div class="m-card"><h3>Earning from your channel</h3><p>Sponsors and advertisers (with their spots edited into your programmes), subscriptions through signed links, and carriage on other platforms. Unda does not play adverts into the stream by itself.</p><a class="m-more" href="/guide/earning#your-own-internet-tv-channel">Read more →</a></div>
 </div>
 </div>

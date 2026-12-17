@@ -10,7 +10,7 @@ You need:
   PC works too, through WSL or Docker Desktop: see
   [Unda on Windows](https://www.undamedia.com/guide/windows);
 - a DNS name pointing at it, e.g. `tv.example.com` (needed for HTTPS);
-- the Unda **Docker image** (`ghcr.io/localhostdeveloper/unda`) or **binary** from your vendor, and your
+- the Unda **Docker image** (`ghcr.io/undamediaserver/unda`) or **binary** from your vendor, and your
   **license file** (`something.license.json`). Without a license Unda runs
   in evaluation mode for 30 days: everything works, up to 2 live streams and
   2 accounts besides the owner.
@@ -42,8 +42,17 @@ curl -fsSL https://get.undamedia.com/install.sh | sudo bash -s -- --domain tv.ex
 ```
 
 It stops before changing anything if a port is taken or a download does not
-match its checksum. `--help` lists the options (`--staging`,
-`--with-ffmpeg`, the port options, `--cert-file`). The manual ways follow.
+match its checksum. `--help` lists the options (`--staging`, the port
+options, `--cert-file`, `--no-ffmpeg`, `--no-ndi`). The manual ways follow.
+
+It also installs FFmpeg from the system's packages when it is missing
+(transcoding, 24/7 channels, pictures and sound meters, pull inputs and TV
+outputs need it), and NDI® support for receiving NDI sources: Unda's
+companion `unda-ndi`, NDI's own library in `/usr/local/lib/unda` (64-bit
+Intel/AMD servers; NDI publishes no Linux library for other servers) and
+Avahi's client library, which NDI needs. `--no-ffmpeg` and `--no-ndi` leave
+them out. NDI® is a registered trademark of Vizrt NDI AB:
+[ndi.video](https://ndi.video/).
 
 **Every release is signed** (from v0.1.49). The installer checks the
 signature on the release's list of checksums before it installs anything, so
@@ -72,7 +81,7 @@ folder (made fresh each time, so no file left from before is used):
 
 ```bash
 cd "$(mktemp -d)" && pwd
-V=v0.1.50
+V=v0.1.51
 for f in install.sh SHA256SUMS SHA256SUMS.sig; do curl -fsSLO --proto '=https' "https://get.undamedia.com/$V/$f"; done
 printf '%s\n' '-----BEGIN PUBLIC KEY-----' 'MCowBQYDK2VwAyEAB1ecJf7qS5QmW0tNgROglMxl5ozWIk4HnHj8b1/EOVs=' '-----END PUBLIC KEY-----' > unda-release.pub
 openssl base64 -d -A -in SHA256SUMS.sig -out sig.bin
@@ -112,14 +121,57 @@ upgrades to the new image and keeps your settings and data.
 curl -fsSL https://get.undamedia.com/install.sh | sudo bash -s -- --docker
 ```
 
+**Adding a domain later.** Point the domain's `A` record at the server, then
+run the same command with the domain:
+
+```bash
+curl -fsSL https://get.undamedia.com/install.sh | sudo bash -s -- --docker --domain tv.example.com
+```
+
+Accounts, channels, videos, the licence and your own settings stay, and
+encoders keep the same ports and keys. Unda restarts, so channels are off the
+air for a moment. The dashboard moves to `https://tv.example.com`. If the
+certificate can't be had (the `A` record is wrong, port 80 or 443 is closed),
+the installer puts everything back as it was and says why. Two things change
+with a domain: multicast no longer reaches Unda, and each UDP, RTP or RIST
+input needs its port under `ports:` in `/opt/unda/docker-compose.yml`.
+
 An Intel graphics card is given to the container for transcoding (the image
-carries Intel's driver on 64-bit Intel/AMD machines). AMD and NVIDIA cards
-are not: install without `--docker` to use one.
+carries Intel's driver on 64-bit Intel/AMD machines). AMD cards are not:
+install without `--docker` to use one.
+
+**An NVIDIA card in Docker.** When the card's driver works (`nvidia-smi`
+answers; on Windows under WSL, NVIDIA's usual Windows driver is enough), the
+installer adds NVIDIA's container toolkit (NVIDIA's own packages) and gives
+the card to Unda, which then encodes on it by itself (Server → Transcoding
+shows it). The card's lines go into `/opt/unda/docker-compose.override.yml`,
+which Docker reads beside `docker-compose.yml`. The installer never installs
+the driver itself; without a working driver Unda transcodes on the CPU and
+the installer says why: install the driver, then run the installer again.
+Each run checks the card again: it gives the card to an install made before,
+and if the card was removed or its driver stopped working, it takes the
+card's lines out, so Unda starts on the CPU (Docker won't start a container
+that asks for an NVIDIA card it can't give). Another NVIDIA card in its place,
+or a second one, needs nothing: the lines mean every NVIDIA card. If
+`docker-compose.override.yml` is a file of your own, the installer leaves it
+alone: add these lines to its `unda` service, then `sudo docker compose up -d`:
+
+```yaml
+    environment:
+      NVIDIA_DRIVER_CAPABILITIES: all
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+```
 
 **AlmaLinux, Rocky Linux and Red Hat Enterprise Linux** (tested on AlmaLinux
 10 with SELinux on): the same one-line command works after two steps of your
-own, because the installer opens ports only in Ubuntu's firewall (ufw) and
-installs FFmpeg only with Debian's `apt`.
+own (a third for NDI), because the installer opens ports only in Ubuntu's firewall (ufw) and
+installs FFmpeg and Avahi's client library only with Debian's `apt`.
 
 1. If firewalld is on (`systemctl is-active firewalld` says `active`), open
    Unda's ports in it:
@@ -143,7 +195,14 @@ installs FFmpeg only with Debian's `apt`.
    On version 9, use `rpmfusion-free-release-9`. On Red Hat Enterprise Linux,
    turn on EPEL as Red Hat's documentation describes, then the last two lines.
 
-Then run the one-line command above without `--with-ffmpeg`.
+3. For NDI, add Avahi's client library, which NDI's Linux library needs:
+
+   ```bash
+   sudo dnf install -y avahi-libs
+   ```
+
+Then run the one-line command above. The installer finds FFmpeg and Avahi's
+library in place and installs only Unda's own files.
 
 **Alpine Linux** (tested on Alpine 3.24): Unda runs there in Docker. The
 service install needs systemd, which Alpine doesn't use, so the plain
@@ -179,8 +238,8 @@ curl -fsSL https://get.undamedia.com/install.sh | sudo bash -s -- --domain tv.ex
 - **RTMP's port 1935 taken too** (another media server)? Add
   `--rtmp-port 1936`; encoders then use `rtmp://tv.example.com:1936/live`.
 - **RTMPS is off:** the certificate is the web server's.
-- **Graphics cards** work as in any service install. Unlike Docker, an
-  NVIDIA card can be used: install FFmpeg with `--with-ffmpeg`.
+- **Graphics cards** work as in any service install: an NVIDIA card can be
+  used (the installer adds Ubuntu's FFmpeg, which can encode on it).
 
 Only RTMP, SRT and WebRTC need opening in a firewall; never the port after
 `--behind-proxy`. Another program on 80 and 443 that is not a web server
@@ -205,8 +264,9 @@ Create a directory, e.g. `/opt/unda`, with these two files.
 ```yaml
 services:
   unda:
-    image: ghcr.io/localhostdeveloper/unda:v0.1.50   # newest version: see the release notes
+    image: ghcr.io/undamediaserver/unda:v0.1.51   # newest version: see the release notes
     restart: unless-stopped
+    stop_grace_period: 30s     # time to finish recordings and files before Docker ends it
     ports:
       - "443:8443"          # HTTPS: dashboard, watch pages, HLS
       - "80:8080"           # HTTP: redirects to HTTPS, answers Let's Encrypt
@@ -339,9 +399,9 @@ in the data directory that the server can no longer open:
 sudo -u unda unda admin -config /etc/unda/unda.yaml list-users
 ```
 
-Transcoding (adaptive quality for viewers) needs FFmpeg on the server
-(`sudo apt install ffmpeg`, or `install.sh --with-ffmpeg`); the Docker image
-already has it. Turn it on in the dashboard under **Server → Transcoding**, which
+Transcoding (adaptive quality for viewers) needs FFmpeg on the server: the
+installer adds it unless told `--no-ffmpeg` (or `sudo apt install ffmpeg`); the
+Docker image already has it. Turn it on in the dashboard under **Server → Transcoding**, which
 lists the encoders this server has (the CPU, and NVIDIA, Intel or other GPUs),
 each tested. On an NVIDIA server, install the NVIDIA driver first so
 `nvidia-smi` works, and use an FFmpeg built with NVENC. When a card in the
@@ -546,8 +606,9 @@ dashboard shows encoders the ports Unda listens on.
 ```yaml
 services:
   unda:
-    image: ghcr.io/localhostdeveloper/unda:v0.1.50   # newest version: see the release notes
+    image: ghcr.io/undamediaserver/unda:v0.1.51   # newest version: see the release notes
     restart: unless-stopped
+    stop_grace_period: 30s     # time to finish recordings and files before Docker ends it
     ports:
       - "127.0.0.1:8090:8090"   # dashboard, watch pages, HLS: only nginx on this server reaches it
       - "1936:1936"             # RTMP (the other media server keeps 1935)
@@ -879,12 +940,16 @@ way, so send them only across a network you trust. Over the internet, use SRT
 Everything that cannot be recreated is in the data directory
 (`/var/lib/unda/state` or the `/data/state` Docker volume):
 `unda.db` holds accounts, channels and keys, API keys, settings and the
-audit log. `license.json` is the license. `acme/` holds the HTTPS certificates
-(they can be obtained again, but keeping them avoids Let's Encrypt's rate limits). Recordings are separate
-(`recordings_dir`).
+audit log. `license.json` is the license. `playout/` holds the playlists of
+24/7 channels and the backup playlists of live channels, `ads/` the
+squeeze-back ads. `acme/` holds the HTTPS certificates
+(they can be obtained again, but keeping them avoids Let's Encrypt's rate limits). Recordings
+(`recordings_dir`) and uploaded videos (`media_dir`: `/var/lib/unda/media`, or
+`/data/media` in the Docker volume) are separate, and so are your settings in
+`/etc/unda`.
 
 **Daily copies are automatic.** While it runs, Unda copies the database
-once a day to `state/backups/daily-<date>.db` in the data directory
+once a day, with the playlists, the picture ads and the licence file inside the same file, to `state/backups/daily-<date>.db` in the data directory
 (`/var/lib/unda/state/backups`, or `/data/state/backups` in the Docker
 volume) and keeps the seven newest. Server → Status in the dashboard shows
 the newest copy; a copy that fails (a copy always leaves 1 GB of the disk
@@ -898,26 +963,38 @@ backups:
 ```
 
 **Copy them off the server.** Those copies are on the server's own disk, so
-a lost disk or server takes them with it. Copy the folder and `license.json`
-to another machine regularly, for example nightly from the server's crontab:
+a lost disk or server takes them with it. Copy them to another machine
+regularly, with the playlists as they are today, the ads, your settings and the
+uploaded videos, for example nightly from the server's crontab:
 
 ```bash
 # systemd install (as root)
-tar czf - -C /var/lib/unda/state backups license.json | \
+tar czf - -C /var/lib/unda state/backups state/playout state/ads media -C / etc/unda | \
   ssh backup@backup.example.com "cat > unda-$(date +%F).tgz"
-# Docker
-docker compose exec -T unda tar czf - -C /data/state backups license.json | \
+# Docker, from the folder with docker-compose.yml (/opt/unda when installed
+# with install.sh --docker): the volume, then that folder (your settings)
+docker compose exec -T unda tar czf - -C /data state/backups state/playout state/ads media | \
   ssh backup@backup.example.com "cat > unda-$(date +%F).tgz"
+tar czf - . | ssh backup@backup.example.com "cat > unda-settings-$(date +%F).tgz"
 ```
+
+Leave `media` out if your videos are kept elsewhere: it can be large. Add the
+recordings folder if you need the recordings. A server without 24/7 channels
+has no `playout` folder yet: tar says so and copies the rest.
+
+**Squeeze-back ads:** pictures (PNG) are inside the copies, up to 128 MB of
+them, the newest first. Video ads (MOV) are too large and never are: the
+`state/ads` folder in the command above has them.
 
 **Or download a locked backup to your computer.** On Server → Status, an owner
 can download a copy of the database locked with a passphrase they choose,
 after typing their password (and 2FA code) again. Without the passphrase the
 file opens nothing, so it is safe on a laptop or in cloud storage; keep the
 passphrase somewhere else (a password manager). It holds the accounts,
-channels and their keys, every setting and the logs; it leaves out the
-licence file, who is signed in, sign-in lockouts, pending invitations and
-the viewer history. At most six an hour can be downloaded, and each is in the
+channels and their keys, every setting, the logs, the playlists of 24/7
+channels and backup playlists, the picture ads, and the licence file; it leaves out who is
+signed in, sign-in lockouts, pending invitations, the viewer history, and
+the videos (video ads too) and recordings. At most six an hour can be downloaded, and each is in the
 audit log.
 
 To take a copy yourself at any time (before a big change), the backup command
@@ -933,16 +1010,23 @@ docker compose exec unda unda admin -config /etc/unda/unda.yaml \
 ```
 
 The backup file must not exist yet (it is never overwritten), hence the date in
-its name. The database holds stream keys, so keep backups as private as the
+its name. Like the daily copies, it carries the playlists, the picture ads and the licence file. The database holds stream keys, so keep backups as private as the
 server.
 
 **Restore:** stop Unda, then `unda admin restore` puts a backup back: a locked
 backup downloaded from the dashboard (it asks for the passphrase) or a plain
-copy (a daily one, a pre-upgrade one, `unda admin backup`). The database it
-replaces is kept in `state/backups/pre-restore-<time>/`, and a wrong
-passphrase or a damaged file changes nothing. Everyone signs in again
-afterwards. On a new server, install `license.json` as well: it is not part
-of backups.
+copy (a daily one, a pre-upgrade one, `unda admin backup`). It brings back
+the playlists of 24/7 channels and backup playlists too, the picture ads, and the licence file
+when the server has none (a licence already there is kept: it may be newer).
+The database and playlists it replaces are kept in
+`state/backups/pre-restore-<time>/`, and a wrong passphrase or a damaged file
+changes nothing. Everyone signs in again afterwards. Videos and recordings are
+not in backups: copy those folders back yourself. The restore names the ads it
+has no files for (video ads): copy the old server's `state/ads` folder back
+before you start Unda, or add those ads again and choose them again in their
+breaks. A copy taken before an
+upgrade, or by Unda v0.1.50 or older, carries no playlists: the restore then
+leaves the playlists on the server as they are.
 
 ```bash
 # systemd: copy the file to the server first (scp unda-backup-….unda-backup you@server:/tmp/)
@@ -963,7 +1047,8 @@ The passphrase is visible as you type it; to avoid that, pipe it in
 data folder belongs to the service user (run it with `sudo -u unda`, as
 above, so the restored file stays Unda's).
 
-Without the command (a plain copy only):
+Without the command (a plain copy only; the playlists it carries stay inside
+it, so use the command when you need them):
 
 ```bash
 sudo systemctl stop unda
@@ -1046,8 +1131,17 @@ library an update replaced. Unda's FFmpeg processes use such libraries, so it
 used to restart Unda then, taking every channel off the air for a few seconds.
 The installer stops that (`/etc/needrestart/conf.d/unda.conf`): the updates
 still install, and every FFmpeg that Unda starts afterwards uses them at once,
-but the ones already running keep the old copy until Unda restarts. Restart it
-at a quiet time when an update is waiting:
+but the ones already running keep the old copy until Unda restarts.
+
+The dashboard says when that is the case: Overview → Other notices, and
+**Server → Status → Restart for updates**, name the video processes and
+libraries waiting (admins and owners see them). **Restart now** restarts Unda
+there and then; streams stop for a few seconds and encoders and viewers
+reconnect by themselves. Or switch on **Restart by itself** and choose an
+hour: when an update has waited at least half an hour, Unda restarts at that
+hour (the server's clock), at most once a day. The same card says when the
+machine itself asks to be rebooted for a new kernel, which Unda can't do for
+you. From the terminal, the same restart is:
 
 ```bash
 sudo needrestart -r l          # lists the services waiting for a restart
@@ -1057,6 +1151,42 @@ sudo systemctl restart unda    # encoders reconnect by themselves
 An Unda upgrade or a server reboot does the same.
 
 ---
+
+### Moving from Docker to the normal install
+
+Run over an Unda in Docker, the normal install command stops without changing
+anything: it would make a second, empty Unda beside the first. To move with
+everything in it (accounts, channels, videos, recordings, the licence and the
+certificate), on the same machine:
+
+```bash
+# 1. Stop Unda in Docker and copy its data out
+cd /opt/unda
+sudo docker compose stop
+sudo docker compose cp unda:/data /var/lib/unda-from-docker
+sudo docker compose down          # never add -v: that deletes the data
+# 2. Install the normal way
+curl -fsSL https://get.undamedia.com/install.sh | sudo bash -s -- --domain tv.example.com
+# 3. Put your data in place of the new, empty one
+sudo systemctl stop unda
+for d in state media recordings; do
+  [ -d /var/lib/unda-from-docker/$d ] || continue
+  [ ! -e /var/lib/unda/$d ] || sudo mv /var/lib/unda/$d /var/lib/unda/$d.empty
+  sudo mv /var/lib/unda-from-docker/$d /var/lib/unda/$d
+done
+sudo chown -R unda:unda /var/lib/unda
+sudo systemctl start unda
+```
+
+In step 2 the installer warns that the Docker install isn't brought across:
+that is step 3's work. Sign in with the account you already have (the setup
+link the installer prints is for the empty one: leave it). Channels are off the air from step 1 to the
+end; with many videos the copy takes a while and needs as much free disk as
+they use. If you changed `/opt/unda/unda.yaml` yourself, make the same changes
+in `/etc/unda/unda.yaml`. Docker still has its copy, so you can go back
+(`sudo systemctl disable --now unda`, then `sudo docker compose up -d` in
+`/opt/unda`). Once all is well, delete it:
+`sudo docker volume rm unda_unda-data`.
 
 ## 9. If someone is locked out
 
@@ -1125,7 +1255,9 @@ command again.
 | Dashboard stays on “Reconnecting…” behind nginx | Add `proxy_buffering off` (live updates are a long-lived response) |
 | An SRT destination keeps failing: "no answer", "server didn't respond" | Nothing listens on that address and port, a firewall blocks UDP on the way, or the receiver is taken: most SRT receivers accept one caller at a time, so another caller holds it (an analysis of the same address under **Broadcast → Analyse**, another server, a connection that hasn't timed out yet). Stop the other caller, then switch the destination off and on: it retries at once. The channel's **Logs** button downloads every line about that address |
 | **Server → Transcoding**: `nvidia-smi failed: No devices were found` | The NVIDIA driver is loaded but can't start the card (`sudo dmesg \| grep NVRM` shows `RmInitAdapter failed`). If `nvidia-smi -L` fails for you too, the cause is the machine, not Unda. Try another closed driver that `ubuntu-drivers list` offers (`sudo apt install nvidia-driver-580`, restart; installing the previous one goes back); the `-open` drivers run only cards from 2018 on. Then the BIOS ("Above 4G Decoding", an update) or another slot; on a cloud server those are the provider's: send them the `RmInitAdapter failed` line and ask them to reset the card on their host. Details: the transcoding guide, "When your graphics card isn't listed" |
-| An NVIDIA or AMD card isn't used in Docker | Unda's Docker image has no NVIDIA encoder and no AMD driver (Intel works with `devices: [/dev/dri]`). Install without Docker; next to another web server, with `--behind-proxy` |
+| Unda in Docker won't start after an NVIDIA card was removed or its driver stopped working (`docker compose logs` names `nvidia-container-cli`) | Run the installer again: it takes the card's lines out and Unda starts on the CPU. Or at once: `cd /opt/unda && sudo rm docker-compose.override.yml && sudo docker compose up -d` |
+| An NVIDIA card isn't used in Docker | Check `nvidia-smi` on the machine, then run the installer again: it sets the card up when the driver works ("An NVIDIA card in Docker") |
+| An AMD card isn't used in Docker | Unda's Docker image has no AMD driver (Intel works with `devices: [/dev/dri]`). Install without Docker; next to another web server, with `--behind-proxy` |
 | An encoder is refused with “license limit” | The license's concurrent stream limit is reached (or evaluation's 2). See **Server → License** |
 | The encoder is refused and the key looks right | The channel's key was replaced (**New key**), or the channel was deleted. Copy the key again from **Channels** |
 | “… is at schema version N, newer than this build knows” | An older version was started on a database from a newer one: restore the pre-upgrade backup or run the newer version |
@@ -1179,15 +1311,18 @@ sudo systemctl disable --now unda
 sudo systemctl disable --now unda-cert-sync.timer 2>/dev/null   # only with --cert-file
 sudo rm -f /etc/systemd/system/unda.service \
   /etc/systemd/system/unda-cert-sync.service /etc/systemd/system/unda-cert-sync.timer \
-  /usr/local/sbin/unda-cert-sync /usr/local/bin/unda /etc/needrestart/conf.d/unda.conf
+  /usr/local/sbin/unda-cert-sync /usr/local/bin/unda /usr/local/bin/unda-ndi \
+  /etc/needrestart/conf.d/unda.conf
+sudo rm -rf /usr/local/lib/unda   # NDI's library, installed for Unda
 sudo systemctl daemon-reload
 sudo rm -r /etc/unda        # config, secrets file, certificate copies
 sudo rm -r /var/lib/unda    # no undo: accounts, recordings, media, backups, certificates
 sudo userdel unda
 ```
 
-FFmpeg (`--with-ffmpeg`) is left installed, since other programs may use
-it: `sudo apt remove ffmpeg` if nothing does.
+FFmpeg and Avahi's client library (`libavahi-client3`), which the installer
+adds, are left installed, since other programs may use them:
+`sudo apt remove ffmpeg` if nothing does.
 
 ### Firewall
 

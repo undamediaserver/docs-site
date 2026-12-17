@@ -79,8 +79,11 @@ with the right setting, added or published by itself).
 
 **Edit** on an input changes where it receives from, its interface, allowed
 senders and what happens to new channels; the channels it publishes stay as
-they are. Leave the address empty to keep the one it has (a passphrase in it
-included). Saving makes the input receive again, so its channels start again
+they are. An SRT or RIST address opens as it is, with its passphrase or secret
+shown as `***`: leave `***` as it is to keep the saved one (kept while the
+address stays the same, or while Unda keeps waiting for the sender on another
+port). A UDP or RTP address left empty keeps the one it has. Saving makes the
+input receive again, so its channels start again
 with the next packets (a few seconds off air; Unda asks first while it is
 receiving). If the new address can't open (the port is in use), the input
 goes on with the old one and says why. Inputs from the configuration file are
@@ -131,7 +134,9 @@ Bundles made in the dashboard are kept when the server restarts.
   used), it goes on with the old ones and says why. The channel number stays.
 - **On the bundle:** where it is sent, the provider name, the bitrate
   (constant or variable, and the total) and what an offline channel shows.
-  Leave the destination empty to keep it, passphrase included. The bundle is
+  The destination opens as it is, its passphrase or secret shown as `***`:
+  leave `***` as it is to keep the saved one (kept while the address stays
+  the same, or while the receiver calls in on another port). The bundle is
   built again with its channels, PIDs, guide and network tables, so every
   channel is off air for a few seconds; if the new settings can't start, it
   goes on with the old ones. The guide and the network tables have their own
@@ -289,6 +294,20 @@ mpts_outputs:
     country: FRA
     # network_tables: false     # leave the NIT and TDT/TOT to other equipment
 ```
+
+### Transport stream and network IDs
+
+A bundle sends transport stream ID 1 and original network ID 1 unless you set
+others. Leave them so unless the teleport or multiplex taking the bundle gives
+you its own. Some pass your programme guide through unchanged: receivers then
+match the guide to a channel only when it carries the final service ID (the
+channel's number), transport stream ID and original network ID.
+
+Set them under **Transport stream and network IDs** when you make a bundle, or
+with **Edit** on a bundle that is already sending (it restarts: every channel
+is off air for a few seconds). The original network ID is also the network ID
+in the bundle's NIT. In the configuration file: `transport_stream_id` and
+`network_id` on the bundle.
 
 Each channel is announced with the type its picture calls for: SD or HD H.264,
 HEVC or MPEG-2 for converted channels, and SD or HD H.264 for channels sent

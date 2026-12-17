@@ -115,12 +115,13 @@ description: "Unda Media Server takes in live streams and delivers them to brows
 <div class="m-wrap">
 <div class="m-head m-center">
 <h2>Packages and prices</h2>
-<p>Every package is the full server with unlimited viewers. They differ in how many streams can be live at once and how many people can sign in.</p>
+<p>Every package is the full server with unlimited viewers. They differ in how many streams can be live at once, how many people can sign in, and which tools are switched on.</p>
 </div>
-<div class="m-grid m-grid-3">
+<div class="m-grid m-grid-4">
 <a class="m-card" href="/packages"><h3>Starter</h3><p>$20 a month. 5 live streams · 5 team members. For a church, a school or one production.</p><span class="m-more">See what's included →</span></a>
-<a class="m-card" href="/packages"><h3>Professional</h3><p>15 live streams · 15 team members. Adaptive quality, 24/7 channels and a backup encoder.</p><span class="m-more">See what's included →</span></a>
-<a class="m-card" href="/packages"><h3>Broadcast</h3><p>50 live streams · 50 team members. Everything, including UDP, RTP and TV outputs.</p><span class="m-more">See what's included →</span></a>
+<a class="m-card" href="/packages"><h3>Professional</h3><p>$79 a month. 15 live streams · 15 team members. Adaptive quality, 24/7 channels and a backup encoder.</p><span class="m-more">See what's included →</span></a>
+<a class="m-card" href="/packages"><h3>TV Station</h3><p>$99 a month. 5 live streams · 5 team members. Every TV tool, for a station with one or two channels.</p><span class="m-more">See what's included →</span></a>
+<a class="m-card" href="/packages"><h3>Broadcast</h3><p>From $399 a month. 50 live streams · 50 team members. Every tool, for many channels.</p><span class="m-more">See what's included →</span></a>
 </div>
 </div>
 </section>

@@ -163,7 +163,7 @@ Rien n'est réencodé : seul le moment du son change, pour toutes les sorties. 
 
 Unda surveille aussi l'image de chaque chaîne en direct. Toutes les quelques secondes, il compare l'image clé la plus récente à la précédente. Quand l'image ne bouge plus (une caméra ou une carte d'acquisition qui s'est figée, un lecteur bloqué pendant que le son continue), il lève **Picture frozen** au bout de 20 secondes ; une image noire lève **Picture black** au bout de 10 secondes. Les deux deviennent critiques une minute plus tard, s'affichent en rouge dans la mosaïque, et disparaissent dès que l'image bouge de nouveau.
 
-Une chaîne dont l'image est immobile volontairement, comme une radio qui affiche son logo ou une chaîne de diapositives, peut désactiver l'alarme d'image figée : dans l'onglet **Sound & picture** de la chaîne, activez **A still picture is normal**. Le noir lève toujours son alarme. Une chaîne qui affiche sa mire (sources de secours) ou son remplissage entre les programmes (chaînes 24h/24) ne lève ni l'une ni l'autre : les alertes de secours et de diffusion le disent déjà. L'onglet **Overview** de la page du flux indique l'image comme Moving, Not moving ou Black.
+Une chaîne dont l'image est immobile volontairement, comme une radio qui affiche son logo ou une chaîne de diapositives, peut désactiver l'alarme d'image figée : dans l'onglet **Sound & picture** de la chaîne, activez **A still picture is normal**. Le noir lève toujours son alarme. Une chaîne qui affiche sa mire (sources de secours) ou son remplissage entre les programmes (chaînes 24h/24) ne lève ni l'une ni l'autre : les alertes de secours et de diffusion le disent déjà. Quand cette mire est noire, ou qu'une playlist de secours n'a rien à diffuser, l'alerte de secours indique que la chaîne affiche du noir et devient critique (rouge) au bout de 10 secondes. L'onglet **Overview** de la page du flux indique l'image comme Moving, Not moving ou Black.
 
 ```yaml
 monitoring:
@@ -191,7 +191,7 @@ Choisissez la période (de la dernière minute aux dernières 24 heures) et, si 
 
 Le fichier d'une chaîne contient les lignes qui concernent la chaîne elle-même, ses entrées (encodeurs principal et de secours, récupération, playlist), les bouquets MPTS qui la portent, et tout ce qui concerne une adresse vers laquelle elle envoie, comme l'analyse de l'une de ses destinations. Les lignes sur les autres chaînes sont laissées de côté, même quand elles envoient vers la même plateforme.
 
-Le serveur garde en mémoire les lignes des dernières 24 heures. Après un redémarrage, le fichier commence au redémarrage ; les lignes plus anciennes sont toujours dans le journal du système lui-même (`journalctl -u unda`, ou `docker compose logs unda` avec Docker). Les opérateurs, administrateurs et propriétaires peuvent télécharger les journaux ; chaque téléchargement est noté dans le journal d'audit.
+Le serveur garde les lignes des dernières 24 heures (16 Mo au plus), dans son dossier de données aussi bien qu'en mémoire : elles sont toujours là après un redémarrage, même forcé en éteignant la machine. Les lignes plus anciennes sont dans le journal du système lui-même (`journalctl -u unda`, ou `docker compose logs unda` avec Docker). Les opérateurs, administrateurs et propriétaires peuvent télécharger les journaux ; chaque téléchargement est noté dans le journal d'audit.
 
 ## Messages vers Slack, Discord ou votre propre système {#messages-to-slack-discord-or-your-own-system}
 
