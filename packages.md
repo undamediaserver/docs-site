@@ -29,7 +29,7 @@ description: "Unda Media Server packages: the full server with unlimited viewers
 <li class="m-no">Not included: adaptive bitrate, 24/7 channels, backup encoder, pull and playlist inputs (from Professional)</li>
 <li class="m-no">Not included: the TV tools (from TV Station)</li>
 </ul>
-<a class="m-btn m-btn-ghost" href="/contact?package=Starter">Get Starter</a>
+<a class="m-btn m-btn-ghost" href="/order?package=Starter">Get Starter</a>
 </div>
 <div class="m-plan m-plan-pick">
 <span class="m-plan-badge">Recommended</span>
@@ -48,7 +48,7 @@ description: "Unda Media Server packages: the full server with unlimited viewers
 <li>Pull inputs: HLS links, RTMP servers, RTSP cameras, NDI® sources</li>
 <li class="m-no">Not included: the TV tools (from TV Station)</li>
 </ul>
-<a class="m-btn m-btn-primary" href="/contact?package=Professional">Get Professional</a>
+<a class="m-btn m-btn-primary" href="/order?package=Professional">Get Professional</a>
 </div>
 <div class="m-plan">
 <h3>TV Station</h3>
@@ -65,7 +65,7 @@ description: "Unda Media Server packages: the full server with unlimited viewers
 <li>Stream analyser: TR 101 290 checks on any feed</li>
 <li>Help until 22:00 GMT on working days when a channel is off air</li>
 </ul>
-<a class="m-btn m-btn-ghost" href="/contact?package=TV%20Station">Get TV Station</a>
+<a class="m-btn m-btn-ghost" href="/order?package=TV%20Station">Get TV Station</a>
 </div>
 <div class="m-plan">
 <h3>Broadcast</h3>
@@ -138,7 +138,7 @@ description: "Unda Media Server packages: the full server with unlimited viewers
 <div class="m-grid m-grid-3">
 <div class="m-card"><h3>Try it free first</h3><p>Without a licence, Unda runs in evaluation mode with every tool switched on: 2 live streams and 2 team members, for 30 days. Install it, test it with your own encoder, and buy when you're ready. Your settings stay when you add a licence.</p><a class="m-more" href="/guide/install">Install guide →</a></div>
 <div class="m-card"><h3>Self-hosted or managed</h3><p>Run Unda on your own server, in your own building or in the cloud, or let us run the server for you. Either way your team signs in to the same dashboard, and your viewers watch on your website.</p><a class="m-more" href="/contact">Ask about managed hosting →</a></div>
-<div class="m-card"><h3>Ready to buy?</h3><p>Once you have our quote, sign the licence agreement online, on a computer or a phone, or download it as a PDF and email it back. We sign it and send it to you with your invoice.</p><a class="m-more" href="/order">Sign online →</a><a class="m-more" href="/unda-licence-agreement.pdf" download>PDF →</a><a class="m-more" href="/refunds">Refund policy →</a></div>
+<div class="m-card"><h3>Ready to buy?</h3><p>Choose your package and sign the licence agreement online, on a computer or a phone, or download it as a PDF and email it back. We sign it and send it to you with your invoice.</p><a class="m-more" href="/order">Sign online →</a><a class="m-more" href="/unda-licence-agreement.pdf" download>PDF →</a><a class="m-more" href="/refunds">Refund policy →</a></div>
 </div>
 </div>
 </section>
@@ -148,7 +148,7 @@ description: "Unda Media Server packages: the full server with unlimited viewers
 <h2>Questions before you buy</h2>
 </div>
 <div class="m-faq">
-<details><summary>How do I buy?</summary><p>Choose a package and tell us through the <a href="/contact">contact form</a>. We send you a quote with the price on this page; for Broadcast and Custom we ask about your setup first. With our quote, <a href="/order">sign the licence agreement online</a>, on a computer or a phone. You can also download it as a <a href="/unda-licence-agreement.pdf" download>PDF</a>, fill it in on a computer and email it to <a href="mailto:support@undamedia.com">support@undamedia.com</a>, or print it, sign it and email us a scan. We sign it and send it back with your invoice, and your licence file follows once the first invoice is paid.</p></details>
+<details><summary>How do I buy?</summary><p>Choose Starter, Professional or TV Station and <a href="/order">sign the licence agreement online</a> at the price on this page, on a computer or a phone. For Broadcast, Custom or a server we run for you, <a href="/contact">ask for a price</a> first: we ask about your setup, send you a quote, and you sign with it. You can also download it as a <a href="/unda-licence-agreement.pdf" download>PDF</a>, fill it in on a computer and email it to <a href="mailto:support@undamedia.com">support@undamedia.com</a>, or print it, sign it and email us a scan. We sign it and send it back with your invoice, and your licence file follows once the first invoice is paid.</p></details>
 <details><summary>When can we reach support?</summary><p>By email at <a href="mailto:support@undamedia.com">support@undamedia.com</a>, Monday to Friday, 9:00 to 19:00 GMT. On TV Station, Broadcast and custom packages, a serious problem that needs attention at once, such as a channel off air, is handled until 22:00 GMT on those days.</p></details>
 <details><summary>What counts as a live stream?</summary><p>Each stream coming in at the same moment counts once: a camera, an encoder, a 24/7 channel or a relay. A stream with a backup encoder still counts as one. What you send out doesn't count: one channel sent to a satellite provider, YouTube and Facebook is one stream. Streams that are not live don't count, so you can create as many channels as you like.</p></details>
 <details><summary>What counts as a team member?</summary><p>Anyone with their own sign-in to the dashboard, apart from the owners: admins, operators and streamers. Invitations not yet accepted count too. Support access you give us for a few days does not.</p></details>

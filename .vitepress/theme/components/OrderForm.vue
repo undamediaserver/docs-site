@@ -11,10 +11,10 @@
 // itself stays English, so every choice keeps its English value (that is what
 // the function accepts and what goes into the PDF), and the terms are shown in
 // English with a note.
-import { onMounted, reactive, ref } from "vue";
+import { computed, onMounted, reactive, ref, watch } from "vue";
 import {
-  FIELDS, PACKAGES, HOSTING, TERMS, COUNTRIES, COMMON_COUNTRIES, CURRENCIES, LICENCE_TERMS, BILLING_PERIODS,
-  PAYMENT_DAYS, JOB_TITLES, OTHER_TITLE, md,
+  FIELDS, PACKAGES, HOSTING, TERMS, COUNTRIES, COMMON_COUNTRIES, PRICES, LICENCE_TERMS, BILLING_PERIODS,
+  PAYMENT_DAYS, JOB_TITLES, OTHER_TITLE, md, money,
 } from "../../../api/_lib/contract-text.js";
 import { COUNTRY_FR } from "./countries-fr";
 
@@ -37,6 +37,20 @@ const FR: Record<string, string> = {
   "A whole number, e.g. 20": "Un nombre entier, par exemple 20",
   "How Unda runs": "Comment Unda tourne",
   "Term and fees": "Durée et tarifs",
+  "Choose a package above to see its prices.": "Choisissez une offre ci-dessus pour voir ses prix.",
+  "Choose how long. Prices are in US dollars, without taxes.": "Choisissez la durée. Les prix sont en dollars américains, hors taxes.",
+  "Licence term": "Durée de la licence",
+  "paid every month": "payés chaque mois",
+  "paid every 3 months": "payés tous les 3 mois",
+  "paid once a year": "payés une fois par an",
+  "paid once, in advance": "payés une fois, à l'avance",
+  "US dollars": "dollars américains",
+  "I have a quote from you": "J'ai un devis de votre part",
+  "No quote: use the published prices": "Pas de devis : utiliser les prix publiés",
+  "Managed hosting is priced to your setup.": "L'hébergement géré est facturé selon votre installation.",
+  "Broadcast starts from $399 a month or $3,990 a year. Your price depends on your setup.":
+    "Broadcast commence à 399 $ US par mois ou 3 990 $ US par an. Votre prix dépend de votre installation.",
+  "Custom is priced to your setup.": "L'offre sur mesure est facturée selon votre installation.",
   "Copy these from our quote. Don't have one yet?": "Recopiez-les depuis notre devis. Vous n'en avez pas encore ?",
   "Ask for a price": "Demandez un prix",
   "first.": "d'abord.",
@@ -93,7 +107,6 @@ const FR_LABELS: Record<string, string> = {
   start_date: "Date de début",
   licence_term: "Durée de la licence",
   licence_fee: "Prix de la licence",
-  currency: "Devise",
   billing_period: "Facturation",
   hosting_fee: "Prix de l'hébergement géré (géré seulement)",
   payment_days: "Régler les factures sous",
@@ -120,8 +133,6 @@ const FR_CHOICES: Record<string, string> = {
   // Billing periods
   Monthly: "Chaque mois", "Every 3 months": "Tous les 3 mois", "Every 6 months": "Tous les 6 mois",
   Yearly: "Chaque année", "Once, in advance": "Une fois, à l'avance",
-  // Currencies
-  "US dollar": "Dollar américain", Euro: "Euro",
   // Job titles
   Owner: "Propriétaire", "Chief Executive Officer": "Directeur général", "Managing Director": "Directeur général délégué",
   Director: "Directeur", "General Manager": "Directeur général des opérations", "Station Manager": "Directeur de station",
@@ -143,7 +154,13 @@ const FR_ERRORS: Record<string, string> = {
   "Send the form as JSON.": "Envoyez le formulaire au format JSON.",
   "Please choose your country from the list.": "Choisissez votre pays dans la liste.",
   "Please pick the start date from the calendar.": "Choisissez la date de début dans le calendrier.",
-  "Please choose the currency from the list.": "Choisissez la devise dans la liste.",
+  "Please choose how long you want the licence for.": "Choisissez la durée de la licence.",
+  "Managed hosting is priced to your setup: please give the number of our quote.":
+    "L'hébergement géré est facturé selon votre installation : indiquez le numéro de notre devis.",
+  "The Broadcast package is priced to your setup: please give the number of our quote.":
+    "L'offre Broadcast est facturée selon votre installation : indiquez le numéro de notre devis.",
+  "The Custom package is priced to your setup: please give the number of our quote.":
+    "L'offre sur mesure est facturée selon votre installation : indiquez le numéro de notre devis.",
   "Please choose the licence term from the list.": "Choisissez la durée de la licence dans la liste.",
   "Please choose how often you are billed from the list.": "Choisissez la fréquence de facturation dans la liste.",
   "Please choose the days to pay an invoice from the list.": "Choisissez le délai de paiement dans la liste.",
@@ -179,6 +196,24 @@ v.payment_days = "14";
 const titles = reactive({ contact: { pick: "", other: "" }, signer: { pick: "", other: "" } });
 const titleOf = (t: { pick: string; other: string }) => (t.pick === OTHER_TITLE ? t.other.trim() : t.pick);
 const choice = reactive({ package: "", hosting: "" });
+// A package with published prices needs no quote: the buyer picks a term and
+// the function fills in the fee. Managed hosting, Broadcast and Custom are sold
+// by quote, and so is a listed package once the buyer says they have one.
+const quoted = ref(false);
+const prices = computed(() => PRICES[choice.package]);
+const listed = computed(() => !!prices.value && !quoted.value && choice.hosting !== "Managed");
+const PAID: Record<string, string> = {
+  Monthly: "paid every month", "Every 3 months": "paid every 3 months", Yearly: "paid once a year", "Once, in advance": "paid once, in advance",
+};
+const dollars = (n: number) => (fr ? money(n).replace(",", " ") + " $ US" : "$" + money(n));
+function useQuote(on: boolean) {
+  quoted.value = on;
+}
+// Another package or way of paying starts these afresh, so nothing typed for
+// one is sent with the other.
+watch([() => choice.package, listed], () => {
+  for (const name of ["licence_term", "quote_number", "licence_fee", "billing_period", "hosting_fee"]) v[name] = "";
+});
 const signer = reactive({ name: "" });
 const agree = ref(false);
 const website = ref("");
@@ -244,8 +279,8 @@ async function submit() {
   <form class="m-form m-order" @submit.prevent="submit">
     <div v-if="sent" class="m-done">
       <div class="m-status m-ok" role="status">
-        <template v-if="fr">Signé et envoyé. Nous le vérifierons par rapport à notre devis, signerons notre partie et le renverrons à {{ v.contact_email }} avec votre facture.</template>
-        <template v-else>Signed and sent. We'll check it against our quote, sign our side and email it back to {{ v.contact_email }} with your invoice.</template>
+        <template v-if="fr">Signé et envoyé. Nous le vérifierons, signerons notre partie et le renverrons à {{ v.contact_email }} avec votre facture.</template>
+        <template v-else>Signed and sent. We'll check it, sign our side and email it back to {{ v.contact_email }} with your invoice.</template>
       </div>
       <a v-if="copyURL" class="m-btn m-btn-primary" :href="copyURL" :download="copyName">{{ t("Download your copy (PDF)") }}</a>
       <p class="m-note">{{ t("Keep your copy. Questions? Email") }} <a :href="`mailto:${SUPPORT}`">{{ SUPPORT }}</a>.</p>
@@ -334,43 +369,54 @@ async function submit() {
       </label>
 
       <h3 class="m-form-h"><span>A4</span>{{ t("Term and fees") }}</h3>
-      <p class="m-hint">{{ t("Copy these from our quote. Don't have one yet?") }} <a :href="page('/contact')">{{ t("Ask for a price") }}</a> {{ t("first.") }}</p>
-      <div class="m-row">
-        <label>{{ label("quote_number") }}
-          <input v-model.trim="v.quote_number" :maxlength="max('quote_number')" />
+      <p v-if="!choice.package" class="m-hint">{{ t("Choose a package above to see its prices.") }}</p>
+      <template v-else-if="listed">
+        <p class="m-hint">{{ t("Choose how long. Prices are in US dollars, without taxes.") }}</p>
+        <div role="radiogroup" :aria-label="t('Licence term')">
+          <label v-for="p in prices" :key="p.term" class="m-choice">
+            <input v-model="v.licence_term" type="radio" name="licence_term" :value="p.term" required />
+            <span><strong>{{ show(p.term) }}: {{ dollars(p.fee) }}</strong>{{ t(PAID[p.billing]) }}</span>
+          </label>
+        </div>
+        <p class="m-hint m-swap"><button type="button" class="m-textbtn" @click="useQuote(true)">{{ t("I have a quote from you") }}</button></p>
+      </template>
+      <template v-else>
+        <p class="m-hint">
+          <template v-if="choice.hosting === 'Managed'">{{ t("Managed hosting is priced to your setup.") }}</template>
+          <template v-else-if="choice.package === 'Broadcast'">{{ t("Broadcast starts from $399 a month or $3,990 a year. Your price depends on your setup.") }}</template>
+          <template v-else-if="choice.package === 'Custom'">{{ t("Custom is priced to your setup.") }}</template>
+          {{ t("Copy these from our quote. Don't have one yet?") }} <a :href="page('/contact') + '?package=' + encodeURIComponent(choice.package)">{{ t("Ask for a price") }}</a> {{ t("first.") }}
+        </p>
+        <div class="m-row">
+          <label>{{ label("quote_number") }}
+            <input v-model.trim="v.quote_number" required :maxlength="max('quote_number')" />
+          </label>
+          <label>{{ label("licence_fee") }} ({{ t("US dollars") }})
+            <input v-model.trim="v.licence_fee" inputmode="decimal" :placeholder="t('e.g. 12,000')" pattern="(\d{1,3}(,\d{3})+|\d+)(\.\d{1,2})?" :title="t('A number, e.g. 12000 or 12,000.00')" :maxlength="max('licence_fee')" />
+          </label>
+        </div>
+        <div class="m-row">
+          <label>{{ label("licence_term") }}
+            <select v-model="v.licence_term">
+              <option value="">{{ t("Choose") }}</option>
+              <option v-for="lt in LICENCE_TERMS" :key="lt" :value="lt">{{ show(lt) }}</option>
+            </select>
+          </label>
+          <label>{{ label("billing_period") }}
+            <select v-model="v.billing_period">
+              <option value="">{{ t("Choose") }}</option>
+              <option v-for="b in BILLING_PERIODS" :key="b" :value="b">{{ show(b) }}</option>
+            </select>
+          </label>
+        </div>
+        <label v-if="choice.hosting === 'Managed'">{{ label("hosting_fee") }} ({{ t("US dollars") }})
+          <input v-model.trim="v.hosting_fee" inputmode="decimal" :placeholder="t('e.g. 1,500')" pattern="(\d{1,3}(,\d{3})+|\d+)(\.\d{1,2})?" :title="t('A number, e.g. 1500 or 1,500.00')" :maxlength="max('hosting_fee')" />
         </label>
+        <p v-if="prices && choice.hosting !== 'Managed'" class="m-hint m-swap"><button type="button" class="m-textbtn" @click="useQuote(false)">{{ t("No quote: use the published prices") }}</button></p>
+      </template>
+      <div class="m-row">
         <label>{{ label("start_date") }}
           <input v-model="v.start_date" type="date" min="2000-01-01" max="2100-12-31" />
-        </label>
-      </div>
-      <div class="m-row">
-        <label>{{ label("licence_term") }}
-          <select v-model="v.licence_term">
-            <option value="">{{ t("Choose") }}</option>
-            <option v-for="lt in LICENCE_TERMS" :key="lt" :value="lt">{{ show(lt) }}</option>
-          </select>
-        </label>
-        <label>{{ label("licence_fee") }}
-          <input v-model.trim="v.licence_fee" inputmode="decimal" :placeholder="t('e.g. 12,000')" pattern="(\d{1,3}(,\d{3})+|\d+)(\.\d{1,2})?" :title="t('A number, e.g. 12000 or 12,000.00')" :maxlength="max('licence_fee')" />
-        </label>
-      </div>
-      <div class="m-row">
-        <label>{{ label("currency") }}
-          <select v-model="v.currency">
-            <option value="">{{ t("Choose") }}</option>
-            <option v-for="c in CURRENCIES" :key="c.code" :value="c.code">{{ show(c.name) }} ({{ c.code }})</option>
-          </select>
-        </label>
-        <label>{{ label("billing_period") }}
-          <select v-model="v.billing_period">
-            <option value="">{{ t("Choose") }}</option>
-            <option v-for="b in BILLING_PERIODS" :key="b" :value="b">{{ show(b) }}</option>
-          </select>
-        </label>
-      </div>
-      <div class="m-row">
-        <label v-if="choice.hosting === 'Managed'">{{ label("hosting_fee") }}
-          <input v-model.trim="v.hosting_fee" inputmode="decimal" :placeholder="t('e.g. 1,500')" pattern="(\d{1,3}(,\d{3})+|\d+)(\.\d{1,2})?" :title="t('A number, e.g. 1500 or 1,500.00')" :maxlength="max('hosting_fee')" />
         </label>
         <label>{{ label("payment_days") }}
           <select v-model="v.payment_days">

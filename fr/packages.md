@@ -29,7 +29,7 @@ description: "Les offres Unda Media Server : le serveur complet avec des specta
 <li class="m-no">Non inclus : débit adaptatif, chaînes 24h/24, encodeur de secours, entrées pull et playlist (dès Professional)</li>
 <li class="m-no">Non inclus : les outils TV (dès TV Station)</li>
 </ul>
-<a class="m-btn m-btn-ghost" href="/fr/contact?package=Starter">Choisir Starter</a>
+<a class="m-btn m-btn-ghost" href="/fr/order?package=Starter">Choisir Starter</a>
 </div>
 <div class="m-plan m-plan-pick">
 <span class="m-plan-badge">Recommandée</span>
@@ -48,7 +48,7 @@ description: "Les offres Unda Media Server : le serveur complet avec des specta
 <li>Entrées pull : liens HLS, serveurs RTMP, caméras RTSP, sources NDI®</li>
 <li class="m-no">Non inclus : les outils TV (dès TV Station)</li>
 </ul>
-<a class="m-btn m-btn-primary" href="/fr/contact?package=Professional">Choisir Professional</a>
+<a class="m-btn m-btn-primary" href="/fr/order?package=Professional">Choisir Professional</a>
 </div>
 <div class="m-plan">
 <h3>TV Station</h3>
@@ -65,7 +65,7 @@ description: "Les offres Unda Media Server : le serveur complet avec des specta
 <li>Analyseur de flux : contrôles TR 101 290 sur n'importe quel flux</li>
 <li>Aide jusqu'à 22 h GMT les jours ouvrés quand une chaîne est hors antenne</li>
 </ul>
-<a class="m-btn m-btn-ghost" href="/fr/contact?package=TV%20Station">Choisir TV Station</a>
+<a class="m-btn m-btn-ghost" href="/fr/order?package=TV%20Station">Choisir TV Station</a>
 </div>
 <div class="m-plan">
 <h3>Broadcast</h3>
@@ -138,7 +138,7 @@ description: "Les offres Unda Media Server : le serveur complet avec des specta
 <div class="m-grid m-grid-3">
 <div class="m-card"><h3>Essayez-le d'abord gratuitement</h3><p>Sans licence, Unda fonctionne en mode évaluation avec tous les outils activés : 2 directs et 2 membres d'équipe, pendant 30 jours. Installez-le, testez-le avec votre propre encodeur, et achetez quand vous êtes prêt. Vos réglages sont conservés quand vous ajoutez une licence.</p><a class="m-more" href="/fr/guide/install">Guide d'installation →</a></div>
 <div class="m-card"><h3>Chez vous ou géré par nous</h3><p>Faites tourner Unda sur votre propre serveur, dans vos locaux ou dans le cloud, ou laissez-nous gérer le serveur pour vous. Dans les deux cas, votre équipe se connecte au même tableau de bord, et vos spectateurs regardent sur votre site.</p><a class="m-more" href="/fr/contact">Se renseigner sur l'hébergement géré →</a></div>
-<div class="m-card"><h3>Prêt à acheter ?</h3><p>Une fois notre devis reçu, signez le contrat de licence en ligne, sur un ordinateur ou un téléphone, ou téléchargez-le en PDF et renvoyez-le par e-mail. Nous le signons et vous l'envoyons avec votre facture. Le contrat est en anglais.</p><a class="m-more" href="/fr/order">Signer en ligne →</a><a class="m-more" href="/unda-licence-agreement.pdf" download>PDF →</a><a class="m-more" href="/refunds">Politique de remboursement (en anglais) →</a></div>
+<div class="m-card"><h3>Prêt à acheter ?</h3><p>Choisissez votre offre et signez le contrat de licence en ligne, sur un ordinateur ou un téléphone, ou téléchargez-le en PDF et renvoyez-le par e-mail. Nous le signons et vous l'envoyons avec votre facture. Le contrat est en anglais.</p><a class="m-more" href="/fr/order">Signer en ligne →</a><a class="m-more" href="/unda-licence-agreement.pdf" download>PDF →</a><a class="m-more" href="/refunds">Politique de remboursement (en anglais) →</a></div>
 </div>
 </div>
 </section>
@@ -148,7 +148,7 @@ description: "Les offres Unda Media Server : le serveur complet avec des specta
 <h2>Bon à savoir avant d'acheter</h2>
 </div>
 <div class="m-faq">
-<details><summary>Comment acheter ?</summary><p>Choisissez une offre et dites-le-nous par le <a href="/fr/contact">formulaire de contact</a>. Nous vous envoyons un devis au prix de cette page ; pour Broadcast et les offres sur mesure, nous vous interrogeons d'abord sur votre installation. Avec notre devis, <a href="/fr/order">signez le contrat de licence en ligne</a>, sur un ordinateur ou un téléphone. Vous pouvez aussi le télécharger en <a href="/unda-licence-agreement.pdf" download>PDF</a>, le remplir sur un ordinateur et l'envoyer à <a href="mailto:support@undamedia.com">support@undamedia.com</a>, ou l'imprimer, le signer et nous envoyer un scan. Nous le signons et vous le renvoyons avec votre facture, et votre fichier de licence suit une fois la première facture payée. Le contrat est en anglais.</p></details>
+<details><summary>Comment acheter ?</summary><p>Choisissez Starter, Professional ou TV Station et <a href="/fr/order">signez le contrat de licence en ligne</a> au prix de cette page, sur un ordinateur ou un téléphone. Pour Broadcast, une offre sur mesure ou un serveur que nous gérons pour vous, <a href="/fr/contact">demandez d'abord un prix</a> : nous vous interrogeons sur votre installation, vous envoyons un devis, et vous signez avec lui. Vous pouvez aussi le télécharger en <a href="/unda-licence-agreement.pdf" download>PDF</a>, le remplir sur un ordinateur et l'envoyer à <a href="mailto:support@undamedia.com">support@undamedia.com</a>, ou l'imprimer, le signer et nous envoyer un scan. Nous le signons et vous le renvoyons avec votre facture, et votre fichier de licence suit une fois la première facture payée. Le contrat est en anglais.</p></details>
 <details><summary>Quand peut-on joindre l'assistance ?</summary><p>Par e-mail à <a href="mailto:support@undamedia.com">support@undamedia.com</a>, du lundi au vendredi, de 9 h à 19 h GMT. Avec les offres TV Station, Broadcast et sur mesure, un problème grave qui demande une intervention immédiate, comme une chaîne hors antenne, est traité jusqu'à 22 h GMT ces jours-là.</p></details>
 <details><summary>Qu'est-ce qui compte comme un direct ?</summary><p>Chaque flux qui arrive au même moment compte une fois : une caméra, un encodeur, une chaîne 24h/24 ou un relais. Un flux avec un encodeur de secours compte toujours pour un. Ce que vous envoyez ne compte pas : une chaîne envoyée à un opérateur satellite, à YouTube et à Facebook est un seul direct. Les flux qui ne sont pas en direct ne comptent pas : vous pouvez créer autant de chaînes que vous voulez.</p></details>
 <details><summary>Qu'est-ce qui compte comme un membre d'équipe ?</summary><p>Toute personne qui a sa propre connexion au tableau de bord, en dehors des propriétaires : administrateurs, opérateurs et diffuseurs. Les invitations pas encore acceptées comptent aussi. L'accès d'assistance que vous nous donnez pour quelques jours ne compte pas.</p></details>

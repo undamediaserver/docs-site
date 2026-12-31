@@ -18,7 +18,7 @@
 //                   the address verified in Resend for now)
 
 import { buildContract } from "./_lib/contract-pdf.js";
-import { FIELDS, PACKAGES, HOSTING, COUNTRIES, CURRENCIES, LICENCE_TERMS, BILLING_PERIODS, PAYMENT_DAYS, VERSION } from "./_lib/contract-text.js";
+import { FIELDS, PACKAGES, HOSTING, COUNTRIES, CURRENCY, PRICES, LICENCE_TERMS, BILLING_PERIODS, PAYMENT_DAYS, VERSION, money } from "./_lib/contract-text.js";
 import { apiKey, keyHint } from "./_lib/resend.js";
 
 const EMAIL = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
@@ -33,7 +33,6 @@ const COUNT = /^[1-9]\d{0,5}$/;
 // The quote's figures the order page offers as lists; anything else is a
 // mistake (or not the page).
 const LISTS = [
-  ["currency", CURRENCIES.map((c) => c.code), "the currency"],
   ["licence_term", LICENCE_TERMS, "the licence term"],
   ["billing_period", BILLING_PERIODS, "how often you are billed"],
   ["payment_days", PAYMENT_DAYS, "the days to pay an invoice"],
@@ -90,6 +89,19 @@ export function check(body, now = Date.now()) {
   if (values.package === "Custom" && (!COUNT.test(values.custom_streams) || !COUNT.test(values.custom_members))) {
     return { error: "For the Custom package, please give the live streams and team members as whole numbers." };
   }
+  // Without a quote the fee is ours to fill in, from the published price of the
+  // term picked: whatever fee the form sent is not looked at.
+  const prices = PRICES[values.package];
+  if (!values.quote_number) {
+    if (values.hosting === "Managed") return { error: "Managed hosting is priced to your setup: please give the number of our quote." };
+    if (!prices) return { error: `The ${values.package} package is priced to your setup: please give the number of our quote.` };
+    const price = prices.find((p) => p.term === values.licence_term);
+    if (!price) return { error: "Please choose how long you want the licence for." };
+    values.licence_fee = money(price.fee) + ".00";
+    values.billing_period = price.billing;
+  }
+  if (values.hosting !== "Managed") values.hosting_fee = "";
+  values.currency = CURRENCY;
   values.customer_sign_name = oneLine(field(body.signer_name, 100));
   values.customer_sign_title = oneLine(field(body.signer_title, 100));
   if (!values.customer_sign_name) return { error: "Please type your full name to sign." };
@@ -132,7 +144,10 @@ export function compose(values, when, client) {
     subject: oneLine(`Licence agreement signed: ${org} (${values.package}, ${values.hosting})`).slice(0, 200),
     text:
       `${values.customer_sign_name} (${values.customer_sign_title}) signed the licence agreement (version ${VERSION}) online for ${org}.\n` +
-      "The filled-in PDF is attached. Check Part A against the quote, sign our side of Part C and send it back with the invoice.\n\n" +
+      (values.quote_number
+        ? `They gave quote ${values.quote_number}. The filled-in PDF is attached. Check Part A against the quote, `
+        : `No quote: the fee is our published price for ${values.package}, ${values.licence_term}. The filled-in PDF is attached. Read what they wrote under "Anything else agreed", `) +
+      "sign our side of Part C and send it back with the invoice.\n\n" +
       "ORGANISATION\n" +
       pick(["customer_name", "customer_reg_no", "customer_country", "customer_address", "contact_name", "contact_title", "contact_email", "contact_phone", "billing_email"]) +
       "\n\nPACKAGE\n" +

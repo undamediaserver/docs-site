@@ -325,6 +325,8 @@ a.m-card:hover { border-color: var(--vp-c-brand-1); }
 .m-order .m-hint { margin-top: 4px; font-size: 14px; color: var(--vp-c-text-2); }
 .m-order .m-hint a { color: var(--vp-c-brand-1); text-decoration: underline; }
 .m-order .m-hint + .m-row { margin-top: 14px; }
+.m-order .m-swap { margin-top: 12px; }
+.m-order .m-textbtn { padding: 0; font: inherit; color: var(--vp-c-brand-1); text-decoration: underline; background: none; border: 0; cursor: pointer; }
 .m-form textarea.m-short { min-height: 88px; }
 /* iPhone Safari draws an empty date box shorter than the others, its date centred. */
 @supports (-webkit-touch-callout: none) {

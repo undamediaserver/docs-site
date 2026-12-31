@@ -373,7 +373,7 @@ export async function buildContract(fill) {
   L.stepsBox("How to buy with this form", STEPS, PAPER);
 
   // Part A.
-  L.partHeading("PART A", "What you are buying", "Fill in this part. Copy the package and fees from our quote.");
+  L.partHeading("PART A", "What you are buying", "Fill in this part. The fees are at undamedia.com/packages, or in our quote.");
   L.heading("A1", "Your organisation");
   L.fieldRow(["customer_name"]);
   L.fieldRow(["customer_reg_no", "customer_country"]);

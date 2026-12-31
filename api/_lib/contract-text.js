@@ -6,7 +6,7 @@
 //
 // Files under api/ whose names start with "_" are not turned into functions.
 
-export const VERSION = "1.3";
+export const VERSION = "1.4";
 export const DATE = "December 2026";
 export const EMAIL = "support@undamedia.com";
 // The party to the agreement must be a legal person: UndaMedia is a brand of
@@ -23,7 +23,7 @@ export const INTRO =
   "are buying; **Part B**, the terms; and **Part C**, the signatures.";
 
 export const STEPS = [
-  ["1", "**Ask for a price first** at undamedia.com/contact. Our quote gives you the package, the fees and a quote number."],
+  ["1", "**Choose your package.** The prices of Starter, Professional and TV Station are at undamedia.com/packages. For Broadcast, Custom or a server we run for you, ask for a price at undamedia.com/contact: our quote gives you the fees and a quote number."],
   ["2", "**Fill in Part A and sign Part C.** On a computer you can type into the boxes in Adobe Acrobat Reader, Preview on a Mac, or a web browser. Save the file when you are done."],
   ["3", `**Email the saved file** to ${EMAIL}.`],
   ["4", "**We check it, sign it and send it back** with your invoice. Your licence file follows once the first invoice is paid."],
@@ -94,10 +94,28 @@ export const COMMON_COUNTRIES = [];
 // The order page's other lists: picked, not typed, so a quote's figures can't
 // be mistyped ("US", "12 monhts"). The order function accepts only these,
 // except job titles, where "Other" lets the buyer type their own.
-export const CURRENCIES = [
-  { code: "USD", name: "US dollar" },
-  { code: "EUR", name: "Euro" },
-];
+export const CURRENCY = "USD"; // every price and quote is in US dollars
+// The published prices (packages.md; order.test.mjs keeps the two the same):
+// a buyer picks one and needs no quote. fee is in US dollars, for the whole
+// term. A package not listed here is sold by quote.
+export const PRICES = {
+  Starter: [
+    { term: "3 months", fee: 60, billing: "Every 3 months" },
+    { term: "12 months", fee: 200, billing: "Yearly" },
+  ],
+  Professional: [
+    { term: "1 month", fee: 79, billing: "Monthly" },
+    { term: "12 months", fee: 790, billing: "Yearly" },
+    { term: "24 months", fee: 1340, billing: "Once, in advance" },
+  ],
+  "TV Station": [
+    { term: "1 month", fee: 99, billing: "Monthly" },
+    { term: "12 months", fee: 990, billing: "Yearly" },
+    { term: "24 months", fee: 1690, billing: "Once, in advance" },
+  ],
+};
+// money writes 1340 as 1,340.
+export const money = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ",");
 export const LICENCE_TERMS = ["1 month", "3 months", "6 months", "12 months", "24 months", "36 months"];
 export const BILLING_PERIODS = ["Monthly", "Every 3 months", "Every 6 months", "Yearly", "Once, in advance"];
 export const PAYMENT_DAYS = ["7", "14", "30", "45", "60"];
@@ -126,11 +144,11 @@ export const FIELDS = {
   custom_members: { label: "Custom only: team members besides owners", max: 20 },
   custom_tools: { label: "Custom only: tools included", max: 200 },
   domains: { label: "Domain names to lock the licence to (optional), e.g. tv.example.com", max: 250 },
-  quote_number: { label: "Quote number", max: 40 },
+  quote_number: { label: "Quote number, if you have one", form: "Quote number", max: 40 },
   start_date: { label: "Start date", max: 40 },
   licence_term: { label: "Licence term, e.g. 12 months", form: "Licence term", max: 40 },
   licence_fee: { label: "Licence fee", max: 40 },
-  currency: { label: "Currency, e.g. USD or EUR", form: "Currency", max: 20 },
+  currency: { label: "Currency (US dollars, USD)", form: "Currency", max: 20 },
   billing_period: { label: "Billed, e.g. yearly", form: "Billed", max: 40 },
   hosting_fee: { label: "Managed hosting fee (Managed only)", max: 40 },
   payment_days: { label: "Pay invoices within (days; 14 if left blank)", form: "Pay invoices within", max: 10 },
